@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stamping Expert V5.8 — Industrial Intelligence &amp; Engineering Command Center</title>
+  <title>Stamping Expert V5.9 — Industrial Intelligence &amp; Engineering Command Center</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
     /* =====================================================================
-       STAMPING EXPERT V5.8 — ENTERPRISE DESIGN SYSTEM TOKENS
+       STAMPING EXPERT V5.9 — ENTERPRISE DESIGN SYSTEM TOKENS
        Palantir Foundry x Linear x Siemens Industrial Intelligence
        ===================================================================== */
     :root {
@@ -705,7 +705,7 @@
     }
 
 
-    /* V5.8 visual-QA polish from real Playwright screenshot inspection */
+    /* V5.9 visual-QA polish from real Playwright screenshot inspection */
     .attack-card { padding: 12px 14px !important; }
     .attack-card .mono { margin-right: 6px; display: inline-block; }
     .attack-card .flex.items-center.justify-between { gap: 10px; align-items: flex-start; }
@@ -722,7 +722,7 @@
     .px-3\.5 { padding-left: 14px !important; padding-right: 14px !important; }
     .text-2xl { font-size: 22px; line-height: 1.2; }
     .gap-3\.5 { gap: 14px; }
-    /* Give dynamic V5.8 Engine pill subtle cyan accent instead of inheriting amber */
+    /* Give dynamic V5.9 Engine pill subtle cyan accent instead of inheriting amber */
     .ws-badges .status-chip {
       background: var(--accent-soft) !important;
       color: #7dd3fc !important;
@@ -731,7 +731,7 @@
 
 
     /* =====================================================================
-       V5.8.1 HYBRID UPGRADE — COLLAPSIBLE RIGHT INSPECTOR & VECTOR CHARTS
+       V5.9.1 HYBRID UPGRADE — COLLAPSIBLE RIGHT INSPECTOR & VECTOR CHARTS
        ===================================================================== */
     .workspace-body-wrap {
       display: flex;
@@ -835,6 +835,44 @@
     #sim-bar-svg-wrap { min-height: 204px; }
     #spc-hist-svg-wrap { min-height: 170px; }
 
+    /* V5.9.1 Visual Direction Board — BIW Hero, Force/Envelope Grid & Evidence Graph */
+    .cc-hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(110deg, #0b121c 0%, #09131e 55%, #070d16 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.42);
+    }
+    .cc-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(460px 180px at 78% 50%, rgba(56, 189, 248, 0.12), transparent 70%);
+    }
+    #force-envelope-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 767px) {
+      #force-envelope-grid { grid-template-columns: 1fr; }
+      .cc-hero { flex-direction: column; align-items: flex-start; }
+    }
+    #force-curve-svg-wrap, #tonnage-env-svg-wrap, #stage8-evidence-svg-wrap {
+      width: 100%;
+      background: #06090e;
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -864,7 +902,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </span>
         <div>
-          <div class="brand-lockup">STAMPING EXPERT <span class="brand-ver">V5.8</span></div>
+          <div class="brand-lockup">STAMPING EXPERT <span class="brand-ver">V5.9</span></div>
           <div class="brand-sub">Industrial Intelligence Platform</div>
         </div>
       </div>
@@ -931,7 +969,7 @@
         <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/35 mono text-[10.5px] font-semibold">SYNTHETIC DEMO DATA</span>
         <button id="btn-toggle-tour" type="button" class="chrome-btn" style="height:26px;font-size:11px;padding:0 9px;" aria-expanded="false" aria-controls="guided-tour-section">Demo Tour</button>
         <button id="btn-toggle-inspector" type="button" class="chrome-btn" style="height:26px;font-size:11px;padding:0 9px;" aria-expanded="true" aria-controls="context-inspector">Context Panel</button>
-        <span class="status-chip" style="background: var(--accent-soft) !important; color: #7dd3fc !important; border-color: var(--accent-border) !important;"><span class="status-dot-live pulse-dot" aria-hidden="true"></span> V5.8</span>
+        <span class="status-chip" style="background: var(--accent-soft) !important; color: #7dd3fc !important; border-color: var(--accent-border) !important;"><span class="status-dot-live pulse-dot" aria-hidden="true"></span> V5.9</span>
       </div>
     </div>
 
@@ -1003,6 +1041,33 @@
 
     <!-- ==================== VIEW 1: PRESS SIMULATOR ==================== -->
     <section id="view-simulator" role="tabpanel" aria-labelledby="tab-simulator" class="space-y-5">
+      <div class="cc-hero">
+        <div class="relative z-10 flex-1 min-w-0">
+          <div class="mono text-[10px] font-bold tracking-widest text-sky-300 uppercase mb-1">Command Center · Deterministic Physics Core</div>
+          <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">Stamping Intelligence Command Center</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Simulate press kinematics, validate tonnage envelopes, and verify evidence provenance.</p>
+        </div>
+        <svg viewBox="0 0 320 96" class="relative z-10 shrink-0" style="width:260px;max-width:44%;height:auto;" role="img" aria-label="Wireframe automotive body-in-white side silhouette">
+          <defs>
+            <linearGradient id="biwGlow" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+              <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#34d399" stop-opacity="0.45"/>
+            </linearGradient>
+          </defs>
+          <path d="M18,74 L34,54 L88,48 L128,22 L212,20 L262,46 L300,52 L304,74" fill="none" stroke="url(#biwGlow)" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M98,48 L134,26 L206,24 L244,46 Z" fill="rgba(56,189,248,0.06)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.1"/>
+          <line x1="168" y1="25" x2="165" y2="74" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1"/>
+          <line x1="106" y1="48" x2="108" y2="74" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="234" y1="46" x2="232" y2="74" stroke="#38bdf8" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="3,2"/>
+          <circle cx="72" cy="74" r="14" fill="#070a0f" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4"/>
+          <circle cx="72" cy="74" r="7" fill="none" stroke="#34d399" stroke-opacity="0.4" stroke-width="1"/>
+          <circle cx="250" cy="74" r="14" fill="#070a0f" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4"/>
+          <circle cx="250" cy="74" r="7" fill="none" stroke="#34d399" stroke-opacity="0.4" stroke-width="1"/>
+          <line x1="8" y1="88" x2="312" y2="88" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+          <text x="16" y="16" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">BIW · DP980 · 1.4mm · 8000 kN</text>
+        </svg>
+      </div>
       <!-- Quiet single-line screen-reader/guided context -->
       
 
@@ -1092,6 +1157,23 @@
               <p class="mt-2 text-[11px] text-slate-400">Model Parity & Tolerance Note: Blanking shear force, press utilization, burr %, and Tandem 5-Op peak load / skew / transfer margin are cross-checked against Python <code>engineering/blanking.py</code> &amp; <code>engineering/tandem.py</code> via shared golden fixtures (<code>tests/golden_fixtures_v5_7.json</code>, tolerance &le; 0.5 kN / &le; 0.1%). Browser evaluators are local demonstrations; authoritative execution lives in Python.</p>
             </details>
           </figure>
+
+          <div id="force-envelope-grid">
+            <figure class="glass rounded-2xl p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Force vs Crank Angle (0°–360°)</h3>
+                <span class="mono text-[10px] text-sky-300">Peak ~180°</span>
+              </div>
+              <div id="force-curve-svg-wrap"></div>
+            </figure>
+            <figure class="glass rounded-2xl p-3.5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Tonnage Envelope (Bands)</h3>
+                <span class="mono text-[10px] text-slate-400">Safe · Warn · Crit</span>
+              </div>
+              <div id="tonnage-env-svg-wrap"></div>
+            </figure>
+          </div>
         </div>
 
         <div class="lg:col-span-5 space-y-5">
@@ -1116,6 +1198,57 @@
 
     <!-- ==================== VIEW 2: STAGE 8 INVESTIGATION ==================== -->
     <section id="view-stage8" role="tabpanel" aria-labelledby="tab-stage8" class="hidden space-y-5">
+      <div class="glass rounded-2xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-200">Evidence Provenance Graph — Trust Boundary Topology</h3>
+          <div class="flex items-center gap-3 mono text-[10px]">
+            <span class="text-emerald-300">● Verified Core</span>
+            <span class="text-amber-300">● Synthetic / Demo</span>
+          </div>
+        </div>
+        <div id="stage8-evidence-svg-wrap">
+          <svg viewBox="0 0 760 205" role="img" aria-label="Evidence provenance graph connecting verified specifications, calculations, and design inputs alongside synthetic measurements and simulations into the engineering conclusion" style="width:100%;height:auto;display:block;">
+            <defs>
+              <marker id="arrCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/>
+              </marker>
+            </defs>
+            <!-- Connecting directional arrows -->
+            <line x1="214" y1="38" x2="294" y2="88" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrCyan)"/>
+            <line x1="214" y1="103" x2="288" y2="103" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrCyan)"/>
+            <line x1="214" y1="168" x2="294" y2="118" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrCyan)"/>
+            <line x1="546" y1="58" x2="472" y2="92" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrCyan)"/>
+            <line x1="546" y1="148" x2="472" y2="114" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrCyan)"/>
+            <!-- Left column: VERIFIED -->
+            <rect x="24" y="14" width="190" height="46" rx="8" fill="rgba(16,185,129,0.09)" stroke="#34d399" stroke-width="1.2"/>
+            <text x="119" y="34" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">Specifications</text>
+            <text x="119" y="49" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-family="JetBrains Mono,monospace">(Verified Contract)</text>
+
+            <rect x="24" y="80" width="190" height="46" rx="8" fill="rgba(16,185,129,0.09)" stroke="#34d399" stroke-width="1.2"/>
+            <text x="119" y="100" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">Deterministic Math</text>
+            <text x="119" y="115" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-family="JetBrains Mono,monospace">(Verified · 10/10 SHA-256)</text>
+
+            <rect x="24" y="146" width="190" height="46" rx="8" fill="rgba(16,185,129,0.09)" stroke="#34d399" stroke-width="1.2"/>
+            <text x="119" y="166" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">Design Input Gates</text>
+            <text x="119" y="181" text-anchor="middle" fill="#6ee7b7" font-size="9.5" font-family="JetBrains Mono,monospace">(Verified · Frozen Fixtures)</text>
+
+            <!-- Center Node: ENGINEERING CONCLUSION -->
+            <rect x="290" y="68" width="180" height="70" rx="12" fill="rgba(14,165,233,0.13)" stroke="#38bdf8" stroke-width="2"/>
+            <text x="380" y="96" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700" font-family="Inter,sans-serif">Engineering</text>
+            <text x="380" y="112" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700" font-family="Inter,sans-serif">Conclusion</text>
+            <text x="380" y="128" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="JetBrains Mono,monospace">STAGE 8 · AUDIT LEDGER</text>
+
+            <!-- Right column: SYNTHETIC -->
+            <rect x="546" y="34" width="190" height="48" rx="8" fill="rgba(245,158,11,0.10)" stroke="#fbbf24" stroke-width="1.2"/>
+            <text x="641" y="54" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">Measurements</text>
+            <text x="641" y="70" text-anchor="middle" fill="#fde68a" font-size="9.5" font-family="JetBrains Mono,monospace">(Synthetic Demo Data)</text>
+
+            <rect x="546" y="124" width="190" height="48" rx="8" fill="rgba(245,158,11,0.10)" stroke="#fbbf24" stroke-width="1.2"/>
+            <text x="641" y="144" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">Browser Simulations</text>
+            <text x="641" y="160" text-anchor="middle" fill="#fde68a" font-size="9.5" font-family="JetBrains Mono,monospace">(Simulated · Non-Authoritative)</text>
+          </svg>
+        </div>
+      </div>
       <div class="guided-only glass-inset rounded-xl px-4 py-2.5 border-l-2 border-l-amber-400 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
         <span class="text-slate-300"><strong class="text-white">What you're seeing:</strong> Stage 8 stops AI from blending guesses with proof. Every investigation runs 7 deterministic layers and sorts output into 5 locked epistemic buckets.</span>
         <span class="text-amber-300 font-semibold shrink-0">Try: Switch scenarios or click any Evidence DAG node</span>
@@ -1401,7 +1534,7 @@
   <footer class="app-footer">
     <div class="max-w-[1360px] mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-[11px]" style="color: var(--ink-muted);">
       <div class="flex flex-wrap items-center gap-3">
-        <span class="font-medium text-slate-300">Stamping Expert V5.8</span>
+        <span class="font-medium text-slate-300">Stamping Expert V5.9</span>
         <span aria-hidden="true">·</span>
         <span>Built by Nikhil Bhoite</span>
         <span aria-hidden="true">·</span>
@@ -1795,6 +1928,67 @@
           <text x="${x100.toFixed(1)}" y="14" text-anchor="start" dx="4" fill="#fda4af" font-size="9" font-weight="700" font-family="JetBrains Mono,monospace">100% LIMIT</text>
         `;
         barWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Operating envelope and limit utilization bar chart showing ${rows.length} engineering metrics" style="width:100%;height:auto;display:block;">${zones}${tickLines}${headers}${barsSvg}</svg>`;
+      }
+
+      // V5.9.1 Synchronized Force vs Crank Angle & Tonnage Envelope Band SVGs
+      const peakPct = Math.max(20, Math.min(118, Number((res.bars && res.bars[0] ? (res.bars[0].val ?? res.bars[0].pct ?? 34) : 34))));
+      const capKn = Number(state?.blanking?.pressCapKn || 8000);
+      const peakKn = capKn * (peakPct / 100);
+      const fcWrap = document.getElementById('force-curve-svg-wrap');
+      if (fcWrap) {
+        const W = 360, H = 148, PL = 42, PR = 14, PT = 14, PB = 24;
+        const pw = W - PL - PR, ph = H - PT - PB;
+        const yMax = Math.max(capKn * 1.1, peakKn * 1.15);
+        const pts = [];
+        for (let a = 0; a <= 360; a += 10) {
+          // Smooth bell curve peaking at 180 deg BDC
+          const rad = (a / 360) * Math.PI * 2;
+          const force = Math.max(capKn * 0.04, peakKn * Math.pow(Math.sin(rad / 2), 2.4));
+          const x = PL + (a / 360) * pw;
+          const y = PT + ph - (force / yMax) * ph;
+          pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+        }
+        const yPeak = PT + ph - (peakKn / yMax) * ph;
+        fcWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Force versus crank angle curve peaking at ${peakKn.toFixed(0)} kilonewtons near 180 degrees" style="width:100%;height:auto;display:block;">
+          <line x1="${PL}" y1="${PT+ph}" x2="${W-PR}" y2="${PT+ph}" stroke="rgba(148,163,184,0.22)"/>
+          <line x1="${PL}" y1="${(PT+ph/2).toFixed(1)}" x2="${W-PR}" y2="${(PT+ph/2).toFixed(1)}" stroke="rgba(148,163,184,0.10)" stroke-dasharray="3,3"/>
+          <line x1="${(PL+pw/2).toFixed(1)}" y1="${PT}" x2="${(PL+pw/2).toFixed(1)}" y2="${PT+ph}" stroke="rgba(56,189,248,0.45)" stroke-dasharray="3,3"/>
+          <polyline fill="none" stroke="#38bdf8" stroke-width="2.2" points="${pts.join(' ')}"/>
+          <circle cx="${(PL+pw/2).toFixed(1)}" cy="${yPeak.toFixed(1)}" r="4" fill="#38bdf8" stroke="#06090e" stroke-width="1.2"><title>Peak ${peakKn.toFixed(0)} kN @ 180° BDC</title></circle>
+          <text x="${(PL+pw/2).toFixed(1)}" y="${Math.max(10, yPeak-7).toFixed(1)}" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono,monospace">${peakKn.toFixed(0)} kN</text>
+          <text x="${PL-5}" y="${PT+6}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">${(yMax/1000).toFixed(1)}M</text>
+          <text x="${PL-5}" y="${PT+ph+3}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">0</text>
+          <text x="${PL}" y="${H-7}" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">0°</text>
+          <text x="${(PL+pw/2).toFixed(1)}" y="${H-7}" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="JetBrains Mono,monospace">180°</text>
+          <text x="${W-PR}" y="${H-7}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">360°</text>
+        </svg>`;
+      }
+      const teWrap = document.getElementById('tonnage-env-svg-wrap');
+      if (teWrap) {
+        const W = 360, H = 148, PL = 38, PR = 14, PT = 14, PB = 24;
+        const pw = W - PL - PR, ph = H - PT - PB;
+        const maxBand = 120;
+        const yOf = pct => PT + ph - (Math.min(pct, maxBand) / maxBand) * ph;
+        const pts = [];
+        for (let a = 0; a <= 360; a += 10) {
+          const rad = (a / 360) * Math.PI * 2;
+          const pct = Math.max(4, peakPct * Math.pow(Math.sin(rad / 2), 2.2));
+          pts.push(`${(PL + (a / 360) * pw).toFixed(1)},${yOf(pct).toFixed(1)}`);
+        }
+        teWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tonnage operating envelope with safe, warning, and critical bands across 0 to 360 degrees" style="width:100%;height:auto;display:block;">
+          <rect x="${PL}" y="${yOf(120).toFixed(1)}" width="${pw}" height="${(yOf(100)-yOf(120)).toFixed(1)}" fill="rgba(244,63,94,0.16)"/>
+          <rect x="${PL}" y="${yOf(100).toFixed(1)}" width="${pw}" height="${(yOf(85)-yOf(100)).toFixed(1)}" fill="rgba(245,158,11,0.16)"/>
+          <rect x="${PL}" y="${yOf(85).toFixed(1)}" width="${pw}" height="${(yOf(0)-yOf(85)).toFixed(1)}" fill="rgba(16,185,129,0.11)"/>
+          <line x1="${PL}" y1="${yOf(100).toFixed(1)}" x2="${W-PR}" y2="${yOf(100).toFixed(1)}" stroke="#f43f5e" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="${PL}" y1="${yOf(85).toFixed(1)}" x2="${W-PR}" y2="${yOf(85).toFixed(1)}" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,3"/>
+          <polyline fill="none" stroke="${peakPct > 100 ? '#fb7185' : peakPct > 85 ? '#fbbf24' : '#34d399'}" stroke-width="2.2" points="${pts.join(' ')}"/>
+          <text x="${PL-4}" y="${(yOf(100)+3).toFixed(1)}" text-anchor="end" fill="#fda4af" font-size="8" font-family="JetBrains Mono,monospace">100%</text>
+          <text x="${PL-4}" y="${(yOf(85)+3).toFixed(1)}" text-anchor="end" fill="#fde68a" font-size="8" font-family="JetBrains Mono,monospace">85%</text>
+          <text x="${PL-4}" y="${(yOf(0)+3).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="8" font-family="JetBrains Mono,monospace">0%</text>
+          <text x="${PL}" y="${H-7}" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">0°</text>
+          <text x="${(PL+pw/2).toFixed(1)}" y="${H-7}" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-family="JetBrains Mono,monospace">180° (${peakPct.toFixed(1)}%)</text>
+          <text x="${W-PR}" y="${H-7}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">360°</text>
+        </svg>`;
       }
 
       if (false && typeof Chart !== 'undefined') {
@@ -3450,7 +3644,7 @@ if (false && typeof Chart !== 'undefined') {
       }
     });
 
-    // V5.8 dynamic workspace header metadata
+    // V5.9 dynamic workspace header metadata
     const WS_META = {
       simulator: ['Press Simulator', 'Deterministic stamping press physics, live tonnage envelope, and 5-operation Tandem diagnostics.'],
       stage8: ['Stage 8 Assurance', '7-layer epistemic investigation pipeline, locked 5-bucket firewall, and diamond-DAG evidence lineage.'],
@@ -3472,7 +3666,7 @@ if (false && typeof Chart !== 'undefined') {
     });
 
 
-    // V5.8.1 Hybrid Command Center: Tour Drawer + Right Context Inspector + Hub-Spoke SVG
+    // V5.9.1 Hybrid Command Center: Tour Drawer + Right Context Inspector + Hub-Spoke SVG
     function renderHubSpokeSvg(activeKey) {
       const svg = document.getElementById('vertical-hub-svg');
       if (!svg) return;
