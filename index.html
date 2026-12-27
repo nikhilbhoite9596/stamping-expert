@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stamping Expert V6.0 — Industrial Intelligence &amp; Engineering Command Center</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <title>Stamping Expert V6.1 — Industrial Intelligence &amp; Engineering Command Center</title>
+  <!-- V6.1: Chart.js CDN removed; charts use native inline SVG -->
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
     /* =====================================================================
-       STAMPING EXPERT V6.0 — ENTERPRISE DESIGN SYSTEM TOKENS
+       STAMPING EXPERT V6.1 — ENTERPRISE DESIGN SYSTEM TOKENS
        Palantir Foundry x Linear x Siemens Industrial Intelligence
        ===================================================================== */
     :root {
@@ -705,7 +705,7 @@
     }
 
 
-    /* V6.0 visual-QA polish from real Playwright screenshot inspection */
+    /* V6.1 visual-QA polish from real Playwright screenshot inspection */
     .attack-card { padding: 12px 14px !important; }
     .attack-card .mono { margin-right: 6px; display: inline-block; }
     .attack-card .flex.items-center.justify-between { gap: 10px; align-items: flex-start; }
@@ -722,7 +722,7 @@
     .px-3\.5 { padding-left: 14px !important; padding-right: 14px !important; }
     .text-2xl { font-size: 22px; line-height: 1.2; }
     .gap-3\.5 { gap: 14px; }
-    /* Give dynamic V6.0 Engine pill subtle cyan accent instead of inheriting amber */
+    /* Give dynamic V6.1 Engine pill subtle cyan accent instead of inheriting amber */
     .ws-badges .status-chip {
       background: var(--accent-soft) !important;
       color: #7dd3fc !important;
@@ -731,7 +731,7 @@
 
 
     /* =====================================================================
-       V6.0.1 HYBRID UPGRADE — COLLAPSIBLE RIGHT INSPECTOR & VECTOR CHARTS
+       V6.1.1 HYBRID UPGRADE — COLLAPSIBLE RIGHT INSPECTOR & VECTOR CHARTS
        ===================================================================== */
     .workspace-body-wrap {
       display: flex;
@@ -807,7 +807,7 @@
     }
 
     /* =====================================================================
-       V6.0 CINEMATIC COMMAND CENTER — ATMOSPHERIC DEPTH & VECTOR TELEMETRY
+       V6.1 CINEMATIC COMMAND CENTER — ATMOSPHERIC DEPTH & VECTOR TELEMETRY
        ===================================================================== */
     main.app-main {
       background-color: #070a0f;
@@ -835,7 +835,7 @@
     #sim-bar-svg-wrap { min-height: 204px; }
     #spc-hist-svg-wrap { min-height: 170px; }
 
-    /* V6.0.1 Visual Direction Board — BIW Hero, Force/Envelope Grid & Evidence Graph */
+    /* V6.1.1 Visual Direction Board — BIW Hero, Force/Envelope Grid & Evidence Graph */
     .cc-hero {
       position: relative;
       overflow: hidden;
@@ -856,13 +856,7 @@
       pointer-events: none;
       background: radial-gradient(460px 180px at 78% 50%, rgba(56, 189, 248, 0.12), transparent 70%);
     }
-    #force-envelope-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
     @media (max-width: 767px) {
-      #force-envelope-grid { grid-template-columns: 1fr; }
       .cc-hero { flex-direction: column; align-items: flex-start; }
     }
     #force-curve-svg-wrap, #tonnage-env-svg-wrap, #stage8-evidence-svg-wrap {
@@ -874,7 +868,7 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
     }
     /* =====================================================================
-       V6.0.2 FLAGSHIP COMMAND CENTER LAYOUT (MATCHING REFERENCE MOCKUP)
+       V6.1.2 FLAGSHIP COMMAND CENTER LAYOUT (MATCHING REFERENCE MOCKUP)
        ===================================================================== */
     .cc-mockup-hero {
       min-width: 0;
@@ -981,7 +975,7 @@
       padding: 4px 0;
     }
     /* =====================================================================
-       V6.0 FLAGSHIP CGI COMMAND CENTER — PHOTOREALISTIC MOCKUP PARITY
+       V6.1 FLAGSHIP CGI COMMAND CENTER — PHOTOREALISTIC MOCKUP PARITY
        ===================================================================== */
     .cc-mockup-hero {
       background: #060b14 !important;
@@ -1107,7 +1101,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </span>
         <div>
-          <div class="brand-lockup">STAMPING EXPERT <span class="brand-ver">V6.0</span></div>
+          <div class="brand-lockup">STAMPING EXPERT <span class="brand-ver">V6.1</span></div>
           <div class="brand-sub">Industrial Intelligence Platform</div>
         </div>
       </div>
@@ -1174,7 +1168,7 @@
         <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/35 mono text-[10.5px] font-semibold">SYNTHETIC DEMO DATA</span>
         <button id="btn-toggle-tour" type="button" class="chrome-btn" style="height:26px;font-size:11px;padding:0 9px;" aria-expanded="false" aria-controls="guided-tour-section">Demo Tour</button>
         <button id="btn-toggle-inspector" type="button" class="chrome-btn" style="height:26px;font-size:11px;padding:0 9px;" aria-expanded="true" aria-controls="context-inspector">Context Panel</button>
-        <span class="status-chip" style="background: var(--accent-soft) !important; color: #7dd3fc !important; border-color: var(--accent-border) !important;"><span class="status-dot-live pulse-dot" aria-hidden="true"></span> V6.0</span>
+        <span class="status-chip" style="background: var(--accent-soft) !important; color: #7dd3fc !important; border-color: var(--accent-border) !important;"><span class="status-dot-live pulse-dot" aria-hidden="true"></span> V6.1</span>
       </div>
     </div>
 
@@ -1272,7 +1266,7 @@
             </div>
             <div>
               <div class="text-[11px] text-slate-400">Evidence Status</div>
-              <div class="mono text-sm font-extrabold text-emerald-300 leading-tight">VERIFIED ✓</div>
+              <div class="mono text-sm font-extrabold text-amber-300 leading-tight">SIMULATED DEMO</div>
             </div>
           </div>
           <div class="cc-kpi-tile ok">
@@ -1281,7 +1275,7 @@
             </div>
             <div>
               <div class="text-[11px] text-slate-400">SPC Stability</div>
-              <div class="mono text-sm font-extrabold text-emerald-300 leading-tight">I-MR ACTIVE ✓</div>
+              <div id="cc-kpi-spc" class="mono text-sm font-extrabold text-amber-300 leading-tight">SYNCING…</div>
             </div>
           </div>
           <div class="cc-kpi-tile warn">
@@ -1298,7 +1292,7 @@
 
       </div>
 
-      <!-- V6.0 FLAGSHIP 01 / PRESS SIMULATOR 3-COLUMN CGI SHOWCASE -->
+      <!-- V6.1 FLAGSHIP 01 / PRESS SIMULATOR 3-COLUMN CGI SHOWCASE -->
       <div class="cc-flagship-press-card">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2.5">
@@ -1317,16 +1311,16 @@
             <svg viewBox="0 0 120 82" style="width:116px;height:auto;" role="img" aria-label="Circular crank angle gauge at 135 degrees">
               <path d="M 16 68 A 46 46 0 1 1 104 68" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="9" stroke-linecap="round"/>
               <path d="M 16 68 A 46 46 0 0 1 88 22" fill="none" stroke="#38bdf8" stroke-width="9" stroke-linecap="round"/>
-              <text x="60" y="56" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="800" font-family="JetBrains Mono,monospace">135°</text>
+              <text id="cc-crank-val" x="60" y="56" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="800" font-family="JetBrains Mono,monospace">135°</text>
             </svg>
             <div class="cc-mid-stat"><span class="text-[11px] text-slate-400">Press Force</span><span id="cc-mid-force" class="mono text-xs font-bold text-white">1,980 kN</span></div>
             <div class="cc-mid-stat"><span class="text-[11px] text-slate-400">Utilization</span><span id="cc-mid-util" class="mono text-xs font-bold text-sky-300">34.0%</span></div>
-            <div class="cc-mid-stat"><span class="text-[11px] text-slate-400">Cycle Time</span><span class="mono text-xs font-bold text-emerald-300">0.72 s</span></div>
+            <div class="cc-mid-stat"><span class="text-[11px] text-slate-400">Cycle Time</span><span id="cc-mid-cycle" class="mono text-xs font-bold text-emerald-300">1.43 s</span></div>
           </div>
           <div class="cc-tonnage-side">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-white">Tonnage Envelope</span>
-              <span class="mono text-[9.5px] text-slate-400"><span class="text-emerald-300">●</span> Safe <span class="text-amber-300">●</span> Warn <span class="text-rose-300">●</span> Crit</span>
+            <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
+              <span class="text-xs font-bold text-white whitespace-nowrap">Tonnage Envelope</span>
+              <span class="mono text-[9px] text-slate-400 whitespace-nowrap"><span class="text-emerald-300">●</span>Safe <span class="text-amber-300">●</span>Warn <span class="text-rose-300">●</span>Crit</span>
             </div>
             <svg viewBox="0 0 280 128" style="width:100%;height:auto;display:block;" role="img" aria-label="Tonnage envelope curve over safe, warning, and critical bands">
               <rect x="28" y="10" width="242" height="24" fill="rgba(244,63,94,0.18)"/>
@@ -1439,22 +1433,6 @@
             </details>
           </figure>
 
-          <div id="force-envelope-grid">
-            <figure class="glass rounded-2xl p-3.5">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Force vs Crank Angle (0°–360°)</h3>
-                <span class="mono text-[10px] text-sky-300">Peak ~180°</span>
-              </div>
-              <div id="force-curve-svg-wrap"></div>
-            </figure>
-            <figure class="glass rounded-2xl p-3.5">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Tonnage Envelope (Bands)</h3>
-                <span class="mono text-[10px] text-slate-400">Safe · Warn · Crit</span>
-              </div>
-              <div id="tonnage-env-svg-wrap"></div>
-            </figure>
-          </div>
         </div>
 
         <div class="lg:col-span-5 space-y-5">
@@ -1476,7 +1454,7 @@
         </div>
       </div>
     
-      <!-- V6.0.2 Command Center Overview Strip: 02 / SPC, 03 / Stage 8, 04 / Three-Vertical Core -->
+      <!-- V6.1.2 Command Center Overview Strip: 02 / SPC, 03 / Stage 8, 04 / Three-Vertical Core -->
       <div class="cc-trio-grid">
         <div class="cc-trio-card" role="button" tabindex="0" onclick="document.getElementById('tab-spc')?.click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('tab-spc')?.click();}">
           <div class="flex items-center justify-between gap-2">
@@ -1491,16 +1469,16 @@
             <circle cx="76" cy="30" r="2.6" fill="#38bdf8"/><circle cx="156" cy="28" r="2.6" fill="#38bdf8"/><circle cx="256" cy="26" r="3" fill="#fb7185"/>
           </svg>
           <div class="flex items-center justify-between mono text-[11px] pt-1 border-t border-slate-800/80">
-            <span class="text-emerald-300 font-semibold">Cpk 1.67</span>
-            <span class="text-sky-300 font-semibold">Pp 1.72</span>
-            <span class="text-slate-300 font-semibold">Ppk 1.63</span>
+            <span id="cc-trio-cpk" class="text-amber-300 font-semibold">Cpk —</span>
+            <span id="cc-trio-grr" class="text-sky-300 font-semibold">GRR —</span>
+            <span id="cc-trio-stab" class="text-slate-300 font-semibold">SYNTHETIC</span>
           </div>
         </div>
 
         <div class="cc-trio-card" role="button" tabindex="0" onclick="document.getElementById('tab-stage8')?.click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('tab-stage8')?.click();}">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-white">03 / Stage 8 Assurance</span>
-            <span class="mono text-[10px] text-emerald-300 border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 rounded">Verified</span>
+            <span class="mono text-[10px] text-amber-200 border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 rounded">Simulated Auth</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;padding:8px 0;">
             <div><div style="width:28px;height:28px;margin:0 auto;border-radius:999px;background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.55);color:#6ee7b7;display:grid;place-items:center;font-size:12px;font-weight:700;">✓</div><div class="text-[10px] text-slate-300 mt-1 leading-tight">Evidence</div></div>
@@ -1508,7 +1486,7 @@
             <div><div style="width:28px;height:28px;margin:0 auto;border-radius:999px;background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.55);color:#6ee7b7;display:grid;place-items:center;font-size:12px;font-weight:700;">✓</div><div class="text-[10px] text-slate-300 mt-1 leading-tight">Traceability</div></div>
             <div><div style="width:28px;height:28px;margin:0 auto;border-radius:999px;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.65);color:#fde68a;display:grid;place-items:center;font-size:12px;font-weight:700;">★</div><div class="text-[10px] text-amber-200 mt-1 leading-tight">Approval</div></div>
           </div>
-          <div class="text-center mono text-[10px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-lg py-1.5">✓ Stage 8: All Requirements Verified</div>
+          <div class="text-center mono text-[10px] font-semibold text-rose-200 bg-rose-500/10 border border-rose-500/30 rounded-lg py-1.5">▲ Default Demo: CRITICAL_BLOCK (Drift)</div>
         </div>
 
         <div class="cc-trio-card" role="button" tabindex="0" onclick="document.getElementById('tab-verticals')?.click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('tab-verticals')?.click();}">
@@ -1866,7 +1844,7 @@
   <footer class="app-footer">
     <div class="max-w-[1360px] mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-[11px]" style="color: var(--ink-muted);">
       <div class="flex flex-wrap items-center gap-3">
-        <span class="font-medium text-slate-300">Stamping Expert V6.0</span>
+        <span class="font-medium text-slate-300">Stamping Expert V6.1</span>
         <span aria-hidden="true">·</span>
         <span>Built by Nikhil Bhoite</span>
         <span aria-hidden="true">·</span>
@@ -2213,6 +2191,7 @@
       }
       document.getElementById('sim-bar-sr-summary').textContent =
         `Limit utilization chart: ${res.bars.map(b => `${b.label} ${b.val.toFixed(1)}%`).join(', ')}.`;
+      const ccCyc = document.getElementById('cc-mid-cycle'); if (ccCyc) ccCyc.textContent = `${(60 / 42).toFixed(2)} s`;
       const ccMidU = document.getElementById('cc-mid-util');
       if (ccMidU && res.bars && res.bars[0]) ccMidU.textContent = `${Number(res.bars[0].val ?? res.bars[0].pct ?? 34).toFixed(1)}%`;
       const ccMidF = document.getElementById('cc-mid-force');
@@ -2232,14 +2211,14 @@
       }
       const ccAl = document.getElementById('cc-kpi-alerts');
       if (ccAl) {
-        const nCrit = (res.findings || []).filter(f => f.severity === 'CRITICAL_BLOCK' || f.severity === 'FAIL').length;
+        const nCrit = (res.findings || []).filter(f => (f.sev || f.severity) === 'CRITICAL_BLOCK' || (f.sev || f.severity) === 'FAIL').length;
         ccAl.textContent = nCrit > 0 ? `${nCrit} CRITICAL` : '0 CRITICAL';
         ccAl.className = `mono text-sm font-extrabold leading-tight ${nCrit > 0 ? 'text-rose-300' : 'text-emerald-300'}`;
       }
 
       renderTandemOpNav();
 
-      // V6.0 Native inline SVG Operating Envelope & Limit Utilization Chart (zero CDN dependency!)
+      // V6.1 Native inline SVG Operating Envelope & Limit Utilization Chart (zero CDN dependency!)
       const barWrap = document.getElementById('sim-bar-svg-wrap');
       if (barWrap && res.bars && res.bars.length > 0) {
         const rows = res.bars.map(b => ({ label: b.label, val: Math.max(0, Number(b.val ?? b.pct ?? 0)) }));
@@ -2285,7 +2264,7 @@
         barWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Operating envelope and limit utilization bar chart showing ${rows.length} engineering metrics" style="width:100%;height:auto;display:block;">${zones}${tickLines}${headers}${barsSvg}</svg>`;
       }
 
-      // V6.0.1 Synchronized Force vs Crank Angle & Tonnage Envelope Band SVGs
+      // V6.1.1 Synchronized Force vs Crank Angle & Tonnage Envelope Band SVGs
       const peakPct = Math.max(20, Math.min(118, Number((res.bars && res.bars[0] ? (res.bars[0].val ?? res.bars[0].pct ?? 34) : 34))));
       const capKn = Number(state?.blanking?.pressCapKn || 8000);
       const peakKn = capKn * (peakPct / 100);
@@ -2381,6 +2360,7 @@
         hot_stamping: '<span>22MnB5 Blank Thermal Map</span><span>930°C Austenite &rarr; Martensite Quench</span><span class="text-sky-300">3D Laser Trim HAZ Zone</span>'
       };
       document.getElementById('canvas-legend').innerHTML = legends[state.engine];
+      if (typeof updateInspector === 'function' && state.activeView === 'simulator') updateInspector('simulator');
     }
 
     // =========================================================================
@@ -3267,6 +3247,20 @@
       }
       document.getElementById('spc-sr-summary').textContent =
         `Individuals chart with ${n} synthetic burr observations. Stability: ${isStable ? 'In control' : 'Unstable'}. Gage R&R: ${grrPct}%. Classification: ${classification}. Cpk ${cpk.toFixed(2)} with ${Math.round(ci*100)}% CI ${cpkLcl.toFixed(2)} to ${cpkUcl.toFixed(2)}.`;
+      const ccSpcKpi = document.getElementById('cc-kpi-spc');
+      if (ccSpcKpi) {
+        ccSpcKpi.textContent = isStable ? 'IN CONTROL ✓' : 'UNSTABLE ▲';
+        ccSpcKpi.className = `mono text-sm font-extrabold leading-tight ${isStable ? 'text-emerald-300' : 'text-amber-300'}`;
+      }
+      const ccTrioCpk = document.getElementById('cc-trio-cpk');
+      if (ccTrioCpk) ccTrioCpk.textContent = `Cpk ${cpk.toFixed(2)}`;
+      const ccTrioGrr = document.getElementById('cc-trio-grr');
+      if (ccTrioGrr) ccTrioGrr.textContent = `GRR ${grrPct}%`;
+      const ccTrioStab = document.getElementById('cc-trio-stab');
+      if (ccTrioStab) {
+        ccTrioStab.textContent = isStable ? 'STABLE' : 'UNSTABLE';
+        ccTrioStab.className = `font-semibold ${isStable ? 'text-emerald-300' : 'text-rose-300'}`;
+      }
 
 
       // Native inline SVG Individuals (I) Control Chart (zero CDN dependency!)
@@ -3305,7 +3299,7 @@
       }
 
       
-      // V6.0 Native inline SVG Process Distribution & Capability Histogram
+      // V6.1 Native inline SVG Process Distribution & Capability Histogram
       const histWrap = document.getElementById('spc-hist-svg-wrap');
       if (histWrap && vals.length > 1) {
         const minV = Math.max(0, Math.min(...vals, mean - 3.2 * sigmaW) * 0.96);
@@ -3734,7 +3728,7 @@ if (false && typeof Chart !== 'undefined') {
 
     document.getElementById('btn-copy-brief').addEventListener('click', () => {
       const res = evalEngine(state.engine, state.params[state.engine]);
-      const text = `STAMPING EXPERT V5.7 ADVISORY BRIEF (© Nikhil Bhoite · github.com/nikhilbhoite9596/stamping-expert)\nEngine: ${res.title}\nGate Status: ${res.status}\nKPIs: ${res.kpis.map(k => `${k.label}=${k.val}`).join(' | ')}\nFindings: ${res.findings.length ? res.findings.map(f => `[${f.sev}] ${f.text}`).join('; ') : 'None (within envelope)'}\nBoundary: Synthetic Demo Data | Advisory-Only | PLC/BMS Airgap Active`;
+      const text = `STAMPING EXPERT V6.1 ADVISORY BRIEF (© Nikhil Bhoite · github.com/nikhilbhoite9596/stamping-expert)\nEngine: ${res.title}\nGate Status: ${res.status}\nKPIs: ${res.kpis.map(k => `${k.label}=${k.val}`).join(' | ')}\nFindings: ${res.findings.length ? res.findings.map(f => `[${f.sev}] ${f.text}`).join('; ') : 'None (within envelope)'}\nBoundary: Synthetic Demo Data | Advisory-Only | PLC/BMS Airgap Active`;
       copyText(text);
     });
 
@@ -3975,6 +3969,7 @@ if (false && typeof Chart !== 'undefined') {
       } catch (_) {}
       renderSliders();
       updateSimulatorUI();
+      renderSpcLab();
       drawPressCanvas();
       animateLoop();
       const assuranceEl = document.getElementById('release-assurance-link');
@@ -3999,7 +3994,7 @@ if (false && typeof Chart !== 'undefined') {
       }
     });
 
-    // V6.0 dynamic workspace header metadata
+    // V6.1 dynamic workspace header metadata
     const WS_META = {
       simulator: ['Press Simulator', 'Deterministic stamping press physics, live tonnage envelope, and 5-operation Tandem diagnostics.'],
       stage8: ['Stage 8 Assurance', '7-layer epistemic investigation pipeline, locked 5-bucket firewall, and diamond-DAG evidence lineage.'],
@@ -4021,7 +4016,7 @@ if (false && typeof Chart !== 'undefined') {
     });
 
 
-    // V6.0.1 Hybrid Command Center: Tour Drawer + Right Context Inspector + Hub-Spoke SVG
+    // V6.1.1 Hybrid Command Center: Tour Drawer + Right Context Inspector + Hub-Spoke SVG
     function renderHubSpokeSvg(activeKey) {
       const svg = document.getElementById('vertical-hub-svg');
       if (!svg) return;
@@ -4054,7 +4049,7 @@ if (false && typeof Chart !== 'undefined') {
     function updateInspector(viewKey) {
       const body = document.getElementById('inspector-body');
       if (!body) return;
-      const v = viewKey || (typeof state !== 'undefined' && state.view) || 'simulator';
+      const v = viewKey || (typeof state !== 'undefined' && state.activeView) || 'simulator';
       let rows = [];
       let sec = 'ACTIVE CONFIGURATION';
       if (v === 'simulator' && typeof state !== 'undefined' && typeof evalEngine === 'function') {
@@ -4097,7 +4092,7 @@ if (false && typeof Chart !== 'undefined') {
         ];
       } else {
         sec = 'KERNEL ARCHITECTURE';
-        const activeV = (typeof state !== 'undefined' && state.activeVertical) || 'stamping';
+        const activeV = (typeof state !== 'undefined' && state.vertical) || 'stamping';
         rows = [
           ['Active Vertical', activeV.toUpperCase()],
           ['Core Stack', '3 Shared Layers'],
@@ -4143,9 +4138,9 @@ if (false && typeof Chart !== 'undefined') {
     document.querySelectorAll('[data-engine]').forEach(btn => {
       btn.addEventListener('click', () => setTimeout(() => updateInspector('simulator'), 20));
     });
-    document.querySelectorAll('[data-vertical]').forEach(btn => {
+    document.querySelectorAll('[data-vert]').forEach(btn => {
       btn.addEventListener('click', () => setTimeout(() => {
-        renderHubSpokeSvg(btn.dataset.vertical);
+        renderHubSpokeSvg(btn.dataset.vert);
         updateInspector('verticals');
       }, 20));
     });
