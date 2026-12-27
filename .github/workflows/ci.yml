@@ -21,6 +21,12 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Verify 10/10 Frozen Contracts & Generate Release Assurance Metadata
         run: python3 scripts/verify_release_assurance.py
+      - name: Upload Release Assurance Metadata Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-assurance-metadata
+          path: release_assurance.json
+          if-no-files-found: error
       - name: Run All 14 End-to-End Engineering, SPC, Investigation & Portability Examples
         run: |
           python3 examples/blanking_example.py
