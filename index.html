@@ -806,6 +806,35 @@
       border-radius: var(--radius-md);
     }
 
+    /* =====================================================================
+       V5.9 CINEMATIC COMMAND CENTER — ATMOSPHERIC DEPTH & VECTOR TELEMETRY
+       ===================================================================== */
+    main.app-main {
+      background-color: #070a0f;
+      background-image:
+        radial-gradient(960px 520px at 14% -4%, rgba(56, 189, 248, 0.065), transparent 62%),
+        radial-gradient(760px 440px at 88% 4%, rgba(16, 185, 129, 0.035), transparent 60%),
+        linear-gradient(rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.025) 1px, transparent 1px);
+      background-size: auto, auto, 44px 44px, 44px 44px;
+    }
+    .glass {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045), 0 8px 28px rgba(0, 0, 0, 0.36);
+    }
+    .kpi-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    #sim-bar-svg-wrap, #spc-hist-svg-wrap {
+      width: 100%;
+      background: #06090e;
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+    #sim-bar-svg-wrap { min-height: 204px; }
+    #spc-hist-svg-wrap { min-height: 170px; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1053,8 +1082,8 @@
               <h3 class="text-sm font-bold text-white">Calculated Limit Utilization (% of Allowable Envelope)</h3>
               <span class="text-[11px] text-slate-400">Cyan Safe · Amber &gt;85% · Rose &gt;100%</span>
             </div>
-            <div class="relative h-52">
-              <canvas id="sim-bar-chart" role="img" aria-label="Deterministic limit utilization bar chart"></canvas>
+            <div class="relative">
+              <div id="sim-bar-svg-wrap"></div><canvas id="sim-bar-chart" class="hidden" aria-hidden="true"></canvas>
             </div>
             <p id="sim-bar-sr-summary" class="sr-only"></p>
             <details class="mt-3 text-xs text-slate-300">
@@ -1228,6 +1257,13 @@
             </details>
           </figure>
           <div id="spc-kpi-row" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          <figure class="glass rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-sm font-bold text-white">Process Distribution &amp; Capability Envelope (Burr Height Histogram)</h3>
+              <span class="text-[11px] text-slate-400 mono">Empirical Bins · Normal Curve · USL 0.060 mm</span>
+            </div>
+            <div id="spc-hist-svg-wrap"></div>
+          </figure>
         </div>
       </div>
     </section>
@@ -1625,6 +1661,8 @@
         btn.addEventListener('click', () => {
           state.activeTandemOp = parseInt(btn.dataset.tandemOp, 10);
           renderTandemOpNav();
+
+
           drawPressCanvas();
         });
       });
@@ -1713,8 +1751,51 @@
 
       renderTandemOpNav();
 
+      // V5.9 Native inline SVG Operating Envelope & Limit Utilization Chart (zero CDN dependency!)
+      const barWrap = document.getElementById('sim-bar-svg-wrap');
+      if (barWrap && res.bars && res.bars.length > 0) {
+        const rows = res.bars.map(b => ({ label: b.label, val: Math.max(0, Number(b.val ?? b.pct ?? 0)) }));
+        const maxScale = Math.max(120, Math.ceil(Math.max(...rows.map(r => r.val)) / 20) * 20);
+        const W = 640, rowH = 34, PT = 24, PB = 28, PL = 168, PR = 58;
+        const H = PT + PB + rows.length * rowH;
+        const pw = W - PL - PR;
+        const xOf = v => PL + (Math.min(v, maxScale) / maxScale) * pw;
+        const x85 = xOf(85), x100 = xOf(100);
+        const ticks = [0, 25, 50, 75, 85, 100, maxScale].filter((v, i, a) => v <= maxScale && a.indexOf(v) === i).sort((a, b) => a - b);
 
-      
+        const zones = `
+          <rect x="${PL}" y="${PT}" width="${(x85 - PL).toFixed(1)}" height="${rows.length * rowH}" fill="rgba(16,185,129,0.06)"/>
+          <rect x="${x85.toFixed(1)}" y="${PT}" width="${(x100 - x85).toFixed(1)}" height="${rows.length * rowH}" fill="rgba(245,158,11,0.09)"/>
+          <rect x="${x100.toFixed(1)}" y="${PT}" width="${(PL + pw - x100).toFixed(1)}" height="${rows.length * rowH}" fill="rgba(244,63,94,0.09)"/>
+        `;
+        const tickLines = ticks.map(t => {
+          const isWarn = t === 85, isLim = t === 100;
+          const stroke = isLim ? 'rgba(244,63,94,0.75)' : isWarn ? 'rgba(245,158,11,0.65)' : 'rgba(148,163,184,0.14)';
+          const dash = (isWarn || isLim) ? 'stroke-dasharray="4,3"' : '';
+          const lblColor = isLim ? '#fda4af' : isWarn ? '#fde68a' : '#94a3b8';
+          return `<line x1="${xOf(t).toFixed(1)}" y1="${PT}" x2="${xOf(t).toFixed(1)}" y2="${PT + rows.length * rowH}" stroke="${stroke}" stroke-width="${isLim ? 1.4 : 1}" ${dash}/>
+                  <text x="${xOf(t).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="${lblColor}" font-size="9.5" font-family="JetBrains Mono,monospace">${t}%</text>`;
+        }).join('');
+        const barsSvg = rows.map((r, i) => {
+          const y = PT + i * rowH;
+          const barW = Math.max(2, xOf(r.val) - PL);
+          const color = r.val > 100 ? '#f43f5e' : r.val > 85 ? '#f59e0b' : '#38bdf8';
+          const status = r.val > 100 ? 'EXCEEDS LIMIT' : r.val > 85 ? 'WARNING' : 'SAFE';
+          const shortLbl = r.label.length > 24 ? r.label.slice(0, 23) + '…' : r.label;
+          return `<g>
+            <text x="${PL - 10}" y="${(y + rowH * 0.62).toFixed(1)}" text-anchor="end" fill="#cbd5e1" font-size="11" font-family="Inter,system-ui,sans-serif">${shortLbl}</text>
+            <rect x="${PL}" y="${(y + 8).toFixed(1)}" width="${pw}" height="18" rx="4" fill="rgba(148,163,184,0.08)"/>
+            <rect x="${PL}" y="${(y + 8).toFixed(1)}" width="${barW.toFixed(1)}" height="18" rx="4" fill="${color}" fill-opacity="0.88"><title>${r.label}: ${r.val.toFixed(1)}% (${status})</title></rect>
+            <text x="${(PL + pw + 8).toFixed(1)}" y="${(y + rowH * 0.62).toFixed(1)}" text-anchor="start" fill="${r.val > 100 ? '#fda4af' : r.val > 85 ? '#fde68a' : '#e2e8f0'}" font-size="11" font-weight="600" font-family="JetBrains Mono,monospace">${r.val.toFixed(1)}%</text>
+          </g>`;
+        }).join('');
+        const headers = `
+          <text x="${(PL + 4).toFixed(1)}" y="14" fill="#6ee7b7" font-size="9" font-weight="700" font-family="JetBrains Mono,monospace">SAFE ZONE (0–85%)</text>
+          <text x="${x85.toFixed(1)}" y="14" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="700" font-family="JetBrains Mono,monospace">85%</text>
+          <text x="${x100.toFixed(1)}" y="14" text-anchor="start" dx="4" fill="#fda4af" font-size="9" font-weight="700" font-family="JetBrains Mono,monospace">100% LIMIT</text>
+        `;
+        barWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Operating envelope and limit utilization bar chart showing ${rows.length} engineering metrics" style="width:100%;height:auto;display:block;">${zones}${tickLines}${headers}${barsSvg}</svg>`;
+      }
 
       if (false && typeof Chart !== 'undefined') {
         const colors = res.bars.map(b => b.val > 100 ? 'rgba(244,63,94,0.85)' : b.val > 85 ? 'rgba(245,158,11,0.85)' : 'rgba(56,189,248,0.85)');
@@ -2674,7 +2755,57 @@
         </svg>`;
       }
 
-      if (false && typeof Chart !== 'undefined') {
+      
+      // V5.9 Native inline SVG Process Distribution & Capability Histogram
+      const histWrap = document.getElementById('spc-hist-svg-wrap');
+      if (histWrap && vals.length > 1) {
+        const minV = Math.max(0, Math.min(...vals, mean - 3.2 * sigmaW) * 0.96);
+        const maxV = Math.max(...vals, usl * 1.08, mean + 3.2 * sigmaW);
+        const bins = 10;
+        const binW = (maxV - minV) / bins || 0.001;
+        const counts = new Array(bins).fill(0);
+        vals.forEach(v => {
+          const bi = Math.min(bins - 1, Math.max(0, Math.floor((v - minV) / binW)));
+          counts[bi]++;
+        });
+        const maxC = Math.max(...counts, 1);
+        const W = 680, H = 158, PL = 36, PR = 20, PT = 16, PB = 26;
+        const pw = W - PL - PR, ph = H - PT - PB;
+        const xOf = v => PL + ((v - minV) / Math.max(0.0001, maxV - minV)) * pw;
+        const bars = counts.map((c, i) => {
+          const bStart = minV + i * binW;
+          const bMid = bStart + binW / 2;
+          const h = (c / maxC) * (ph - 8);
+          const x = PL + (i / bins) * pw + 2;
+          const bw = pw / bins - 4;
+          const y = PT + ph - h;
+          const overSpec = bMid >= usl;
+          return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4, bw).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${overSpec ? 'rgba(244,63,94,0.68)' : 'rgba(56,189,248,0.52)'}" stroke="${overSpec ? '#fb7185' : '#38bdf8'}" stroke-width="0.9"><title>${bStart.toFixed(3)}–${(bStart+binW).toFixed(3)} mm: ${c} obs</title></rect>`;
+        }).join('');
+        // Fitted normal curve scaled to maxC
+        const sigSafe = Math.max(sigmaW, 0.0008);
+        const peakPdf = 1 / (sigSafe * Math.sqrt(2 * Math.PI));
+        const pts = [];
+        for (let s = 0; s <= 48; s++) {
+          const vx = minV + (s / 48) * (maxV - minV);
+          const pdf = Math.exp(-0.5 * Math.pow((vx - mean) / sigSafe, 2)) / (sigSafe * Math.sqrt(2 * Math.PI));
+          const cy = PT + ph - (pdf / peakPdf) * (ph - 10);
+          pts.push(`${xOf(vx).toFixed(1)},${cy.toFixed(1)}`);
+        }
+        const xUsl = xOf(usl), xMean = xOf(mean);
+        histWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Burr height histogram with fitted normal curve, mean ${mean.toFixed(4)} mm, and USL ${usl.toFixed(3)} mm" style="width:100%;height:auto;display:block;">
+          <line x1="${PL}" y1="${PT + ph}" x2="${W - PR}" y2="${PT + ph}" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
+          ${bars}
+          <polyline fill="none" stroke="#34d399" stroke-width="2" points="${pts.join(' ')}"/>
+          <line x1="${xMean.toFixed(1)}" y1="${PT}" x2="${xMean.toFixed(1)}" y2="${PT + ph}" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <text x="${xMean.toFixed(1)}" y="11" text-anchor="middle" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono,monospace">μ=${mean.toFixed(3)}</text>
+          <line x1="${xUsl.toFixed(1)}" y1="${PT}" x2="${xUsl.toFixed(1)}" y2="${PT + ph}" stroke="#f43f5e" stroke-width="1.6" stroke-dasharray="5,3"/>
+          <text x="${Math.min(W - PR, xUsl).toFixed(1)}" y="11" text-anchor="end" fill="#fda4af" font-size="9" font-weight="700" font-family="JetBrains Mono,monospace">USL ${usl.toFixed(3)}</text>
+          <text x="${PL}" y="${H - 8}" fill="#94a3b8" font-size="9" font-family="JetBrains Mono,monospace">${minV.toFixed(3)}</text>
+          <text x="${W - PR}" y="${H - 8}" text-anchor="end" fill="#94a3b8" font-size="9" font-family="JetBrains Mono,monospace">${maxV.toFixed(3)} mm</text>
+        </svg>`;
+      }
+if (false && typeof Chart !== 'undefined') {
         const ctx = document.getElementById('spc-chart').getContext('2d');
         const labels = vals.map((_, i) => `#${i + 1}`);
         const ptColors = vals.map(v => (v > ucl || v > usl) ? '#f43f5e' : '#38bdf8');
