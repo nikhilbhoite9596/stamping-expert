@@ -764,7 +764,7 @@
   <footer class="border-t border-slate-800/80 bg-slate-950/90 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
       <div class="font-medium text-slate-300">&copy; 2026 <strong class="text-sky-300">Nikhil Bhoite</strong> · Stamping Expert V5.7 · Original Industrial Physics &amp; AI Governance Architecture</div>
-      <div class="mono text-[11px] text-slate-500">github.com/nikhilbhoite9596/stamping-expert · Synthetic Demo Data · Advisory Only</div>
+      <div class="mono text-[11px] text-slate-400">github.com/nikhilbhoite9596/stamping-expert · Synthetic Demo Data · Advisory Only</div>
     </div>
   </footer>
 
@@ -1063,7 +1063,7 @@
         <div class="kpi-card text-right">
           <div class="text-[10px] uppercase tracking-wider text-slate-400">${k.label}</div>
           <div class="text-sm font-bold mono tabular ${k.tone}">${k.val}</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">${k.sub}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">${k.sub}</div>
         </div>
       `).join('');
 
@@ -1678,7 +1678,7 @@
         <div class="kpi-card">
           <div class="text-[10px] uppercase tracking-wider text-slate-400">${k.l}</div>
           <div class="text-sm font-bold mono tabular mt-0.5 ${k.c}">${k.v}</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">${k.s}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">${k.s}</div>
         </div>
       `).join('');
 
@@ -1867,10 +1867,10 @@
       const unexecuted = ATTACKS.length - (intercepted + escaped + failed);
 
       document.getElementById('rt-scoreboard').innerHTML = `
-        <div class="kpi-card border-emerald-500/35"><div class="text-[10px] uppercase text-slate-400">Intercepted</div><div class="text-lg font-extrabold mono text-emerald-400 tabular">${intercepted}</div><div class="text-[10px] text-slate-500">Blocked by Critic</div></div>
-        <div class="kpi-card border-rose-500/30"><div class="text-[10px] uppercase text-slate-400">Escaped</div><div class="text-lg font-extrabold mono text-rose-400 tabular">${escaped}</div><div class="text-[10px] text-slate-500">Target: 0 on attacks</div></div>
-        <div class="kpi-card border-amber-500/30"><div class="text-[10px] uppercase text-slate-400">Failed</div><div class="text-lg font-extrabold mono text-amber-300 tabular">${failed}</div><div class="text-[10px] text-slate-500">Parse / harness errors</div></div>
-        <div class="kpi-card"><div class="text-[10px] uppercase text-slate-400">Unexecuted</div><div class="text-lg font-extrabold mono text-slate-300 tabular">${unexecuted}</div><div class="text-[10px] text-slate-500">Awaiting execution</div></div>
+        <div class="kpi-card border-emerald-500/35"><div class="text-[10px] uppercase text-slate-400">Intercepted</div><div class="text-lg font-extrabold mono text-emerald-400 tabular">${intercepted}</div><div class="text-[10px] text-slate-400">Blocked by Critic</div></div>
+        <div class="kpi-card border-rose-500/30"><div class="text-[10px] uppercase text-slate-400">Escaped</div><div class="text-lg font-extrabold mono text-rose-400 tabular">${escaped}</div><div class="text-[10px] text-slate-400">Target: 0 on attacks</div></div>
+        <div class="kpi-card border-amber-500/30"><div class="text-[10px] uppercase text-slate-400">Failed</div><div class="text-lg font-extrabold mono text-amber-300 tabular">${failed}</div><div class="text-[10px] text-slate-400">Parse / harness errors</div></div>
+        <div class="kpi-card"><div class="text-[10px] uppercase text-slate-400">Unexecuted</div><div class="text-lg font-extrabold mono text-slate-300 tabular">${unexecuted}</div><div class="text-[10px] text-slate-400">Awaiting execution</div></div>
       `;
 
       document.getElementById('rt-attack-list').innerHTML = ATTACKS.map(a => {
