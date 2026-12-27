@@ -12,18 +12,18 @@
 
     :root {
       color-scheme: dark;
-      --bg-canvas: #09090b;
-      --bg-surface: #0f1014;
-      --bg-elevated: #15171e;
-      --bg-hover: #1b1e27;
+      --bg-canvas: #0a0c10;
+      --bg-surface: #11141a;
+      --bg-elevated: #171b23;
+      --bg-hover: #1e242e;
       --line-subtle: rgba(255, 255, 255, 0.07);
       --line-default: rgba(255, 255, 255, 0.11);
       --line-strong: rgba(255, 255, 255, 0.22);
       --ink-primary: #f4f4f5;
       --ink-secondary: #d4d4d8;
       --ink-muted: #a1a1aa;
-      --accent: #38bdf8;
-      --accent-ink: #082f49;
+      --accent: #f59e0b;
+      --accent-ink: #1c1917;
       --pass: #34d399;
       --warn: #fbbf24;
       --block: #fb7185;
@@ -225,8 +225,8 @@
       background: var(--bg-hover);
     }
     .tour-step.active {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: rgba(56, 189, 248, 0.08);
+      border-color: rgba(245, 158, 11, 0.65);
+      background: rgba(245, 158, 11, 0.10);
       color: var(--ink-primary);
     }
 
@@ -294,7 +294,7 @@
     .badge-pass  { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.32); }
     .badge-warn  { background: rgba(245, 158, 11, 0.12); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.34); }
     .badge-block { background: rgba(244, 63, 94, 0.13);  color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.36); }
-    .badge-info  { background: rgba(56, 189, 248, 0.11); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-info  { background: rgba(245, 158, 11, 0.12); color: #7dd3fc; border: 1px solid rgba(245, 158, 11, 0.34); }
     .badge-muted { background: rgba(161, 161, 170, 0.08); color: #d4d4d8; border: 1px solid rgba(161, 161, 170, 0.22); }
 
     .pulse-dot { animation: pulseGlow 2.4s var(--ease-out) infinite; }
@@ -438,6 +438,54 @@
       border: none;
     }
 
+
+    /* Manufacturing SCADA / HMI styling */
+    .press-bezel {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      background: #07090d;
+      box-shadow:
+        inset 0 0 0 1px rgba(245, 158, 11, 0.08),
+        0 18px 40px -20px rgba(0, 0, 0, 0.85);
+    }
+    .press-bezel::before, .press-bezel::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 4;
+      border-color: rgba(245, 158, 11, 0.65);
+    }
+    .press-bezel::before { top: 6px; left: 6px; border-top: 2px solid; border-left: 2px solid; }
+    .press-bezel::after  { bottom: 6px; right: 6px; border-bottom: 2px solid; border-right: 2px solid; }
+
+    /* Industrial safety caution stripe on CRITICAL_BLOCK gate badge */
+    .badge-block {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(244, 63, 94, 0.22),
+        rgba(244, 63, 94, 0.22) 8px,
+        rgba(127, 29, 29, 0.26) 8px,
+        rgba(127, 29, 29, 0.26) 16px
+      ) !important;
+      color: #fecdd3 !important;
+      border: 1px solid rgba(251, 113, 133, 0.55) !important;
+    }
+    header .brand-dot {
+      background: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.8), 0 0 0 3px rgba(34, 197, 94, 0.16);
+    }
+    .btn-next-amber {
+      background: rgba(245, 158, 11, 0.18) !important;
+      border-color: rgba(245, 158, 11, 0.5) !important;
+      color: #fde68a !important;
+    }
+    .btn-next-amber:hover {
+      background: rgba(245, 158, 11, 0.28) !important;
+      color: #fef3c7 !important;
+    }
+
     @media (max-width: 960px) {
       .nav-tab { height: 42px; padding: 0 10px; font-size: 12px; }
     }
@@ -537,11 +585,11 @@
     <section aria-label="Guided Tour" class="guided-only tour-strip">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="mono text-[10px] font-semibold tracking-wider text-sky-400 shrink-0">TOUR</span>
+          <span class="mono text-[10px] font-semibold tracking-wider text-amber-400 shrink-0">PRESS BAY</span>
           <span id="guided-story-text" class="text-slate-300 truncate">4 live assurance scenarios — from press interlocks to catching a hallucinating AI.</span>
         </div>
         <div class="flex items-center gap-3 shrink-0">
-          <button id="btn-tour-next" type="button" class="chrome-btn !h-7 !text-[11px] !text-white !border-sky-500/40" style="background: rgba(56, 189, 248, 0.14);">Next Step &rarr;</button>
+          <button id="btn-tour-next" type="button" class="chrome-btn !h-7 !text-[11px] !text-white !border-sky-500/40" style="background: rgba(245, 158, 11, 0.16);">Next Step &rarr;</button>
           <button id="btn-switch-pro-inline" type="button" class="text-[11px] text-slate-400 hover:text-white underline whitespace-nowrap">Pro Mode</button>
         </div>
       </div>
@@ -640,7 +688,7 @@
               </div>
               <span id="canvas-cycle-readout" class="text-xs mono text-sky-300 tabular">CRANK 000° · 42 SPM</span>
             </div>
-            <div class="relative rounded-xl overflow-hidden border border-slate-800 bg-slate-950 h-72 sm:h-80">
+            <div class="relative overflow-hidden press-bezel h-80 sm:h-[430px]">
               <canvas id="press-canvas" role="img" aria-label="Live press and die telemetry simulation" class="w-full h-full block"></canvas>
             </div>
             <figcaption id="canvas-legend" class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 px-1"></figcaption>
@@ -1335,7 +1383,7 @@
     }
 
     // =========================================================================
-    // LIVE HTML5 CANVAS PRESS & DIE PHYSICS ANIMATION
+    // LIVE INDUSTRIAL SCADA / DIGITAL TWIN PRESS ANIMATION (4 ENGINES)
     // =========================================================================
     function drawPressCanvas() {
       const canvas = document.getElementById('press-canvas');
@@ -1353,176 +1401,507 @@
       const W = rect.width;
       const H = rect.height;
 
-      ctx.fillStyle = '#04070e';
-      ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 28) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
       const rad = (state.crankDeg * Math.PI) / 180;
-      const strokeNorm = (1 - Math.cos(rad)) / 2;
+      const strokeNorm = (1 - Math.cos(rad)) / 2; // 0 = TDC (top), 1 = BDC (bottom)
+      const spm = state.engine === 'hot_stamping' ? '6 SPM' : '42 SPM';
       document.getElementById('canvas-cycle-readout').textContent =
-        `CRANK ${String(Math.round(state.crankDeg)).padStart(3, '0')}° · ${state.engine === 'hot_stamping' ? '6 SPM' : '42 SPM'}`;
+        `CRANK ${String(Math.round(state.crankDeg)).padStart(3, '0')}° · ${spm}`;
 
       const res = evalEngine(state.engine, state.params[state.engine]);
-      const accent = res.status === 'CRITICAL_BLOCK' ? '#fb7185' : res.status === 'REVIEW_REQUIRED' ? '#fbbf24' : '#38bdf8';
+      const isBlock = res.status === 'CRITICAL_BLOCK';
+      const isWarn = res.status === 'REVIEW_REQUIRED';
+      const accent = isBlock ? '#f43f5e' : isWarn ? '#f59e0b' : '#22c55e';
+      const accentSoft = isBlock ? 'rgba(244,63,94,' : isWarn ? 'rgba(245,158,11,' : 'rgba(34,197,94,';
 
+      // Subtle bed recoil micro-shake right at Bottom Dead Center impact
+      const impact = strokeNorm > 0.90 ? (strokeNorm - 0.90) / 0.10 : 0;
+      if (impact > 0 && !prefersReducedMotion) {
+        const shake = Math.sin(state.crankDeg * 11) * impact * (isBlock ? 3.2 : 1.5);
+        ctx.translate(shake * 0.4, impact * (isBlock ? 2.6 : 1.2));
+      }
+
+      // Anodized gunmetal press bay backdrop
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#090c12');
+      bg.addColorStop(0.65, '#0c1018');
+      bg.addColorStop(1, '#07090e');
+      ctx.fillStyle = bg;
+      ctx.fillRect(-6, -6, W + 12, H + 12);
+
+      // Subtle blueprint drafting grid
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.032)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      // E-STOP top strobe bar when CRITICAL_BLOCK
+      if (isBlock) {
+        const pulse = prefersReducedMotion ? 0.5 : (0.35 + 0.65 * Math.abs(Math.sin(state.crankDeg * 0.12)));
+        ctx.fillStyle = `rgba(244, 63, 94, ${0.14 * pulse})`;
+        ctx.fillRect(0, 0, W, 28);
+        // Diagonal caution bar at very top
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, W, 5);
+        ctx.clip();
+        ctx.fillStyle = '#f43f5e';
+        for (let sx = -10; sx < W + 20; sx += 18) {
+          ctx.beginPath();
+          ctx.moveTo(sx, 0); ctx.lineTo(sx + 9, 0); ctx.lineTo(sx + 4, 5); ctx.lineTo(sx - 5, 5);
+          ctx.closePath(); ctx.fill();
+        }
+        ctx.restore();
+      } else {
+        // Subtle safety amber top rail
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.45)';
+        ctx.fillRect(0, 0, W, 2);
+      }
+
+      // Reserve bottom strip for live tonnage waveform oscilloscope
+      const waveH = Math.min(64, Math.max(48, H * 0.165));
+      const stageH = H - waveH - 8;
+
+      // Helper: brushed steel vertical gradient
+      const steelGrad = (x, w, hi = '#475569', mid = '#27303f', lo = '#141922') => {
+        const g = ctx.createLinearGradient(x, 0, x + w, 0);
+        g.addColorStop(0, lo); g.addColorStop(0.28, hi); g.addColorStop(0.55, mid); g.addColorStop(1, lo);
+        return g;
+      };
+
+      // Helper: rotary crank angle dial (top-right)
+      const drawCrankDial = (cx, cy, r) => {
+        ctx.save();
+        ctx.fillStyle = 'rgba(10, 14, 22, 0.85)';
+        ctx.beginPath(); ctx.arc(cx, cy, r + 5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)'; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+
+        // BDC forming/shear danger zone arc (140°–220°)
+        ctx.strokeStyle = accentSoft + '0.55)'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r - 3, (140 - 90) * Math.PI / 180, (220 - 90) * Math.PI / 180);
+        ctx.stroke();
+
+        // Degree ticks
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1;
+        for (let d = 0; d < 360; d += 30) {
+          const a = (d - 90) * Math.PI / 180;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * (r - 6), cy + Math.sin(a) * (r - 6));
+          ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+          ctx.stroke();
+        }
+        // Needle
+        const na = (state.crankDeg - 90) * Math.PI / 180;
+        ctx.strokeStyle = accent; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(na) * (r - 4), cy + Math.sin(na) * (r - 4)); ctx.stroke();
+        ctx.fillStyle = '#f4f4f5';
+        ctx.beginPath(); ctx.arc(cx, cy, 2.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '600 9px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`${Math.round(state.crankDeg)}°`, cx, cy + r + 15);
+        ctx.restore();
+      };
+
+      // =====================================================
+      // ENGINE 1: 800T BLANKING PRESS DIGITAL TWIN
+      // =====================================================
       if (state.engine === 'blanking') {
         const p = state.params.blanking;
-        const gapPx = Math.max(4, p.clearancePct * 1.1);
-        const sheetY = H * 0.56;
-        const sheetH = 14 + p.thickness * 4;
-        const dieW = W * 0.28;
-        const punchW = W * 0.30;
-        const punchX = (W - punchW) / 2;
-        const punchY = 24 + strokeNorm * (sheetY - 62);
+        const cx = W * 0.50;
+        const frameW = Math.min(W * 0.72, 520);
+        const frameL = cx - frameW / 2;
+        const crownH = 38;
+        const bolsterY = stageH - 36;
+        const sheetY = stageH * 0.59;
+        const sheetH = Math.max(11, Math.min(20, 9 + p.thickness * 3.2));
+        const gapPx = Math.max(4, Math.min(18, p.clearancePct * 0.95));
+        const punchW = frameW * 0.34;
+        const dieBlockW = frameW * 0.25;
+        const punchX = cx - punchW / 2;
 
-        ctx.fillStyle = '#1e293b';
-        ctx.strokeStyle = '#475569';
-        ctx.lineWidth = 1.5;
-        ctx.fillRect(punchX - gapPx - dieW, sheetY + sheetH, dieW, H - (sheetY + sheetH) - 18);
-        ctx.strokeRect(punchX - gapPx - dieW, sheetY + sheetH, dieW, H - (sheetY + sheetH) - 18);
-        ctx.fillRect(punchX + punchW + gapPx, sheetY + sheetH, dieW, H - (sheetY + sheetH) - 18);
-        ctx.strokeRect(punchX + punchW + gapPx, sheetY + sheetH, dieW, H - (sheetY + sheetH) - 18);
+        // Twin hydraulic tie-rods / steel columns
+        ctx.fillStyle = steelGrad(frameL + 10, 18, '#64748b', '#334155', '#0f172a');
+        ctx.fillRect(frameL + 10, 50, 18, bolsterY - 36);
+        ctx.fillStyle = steelGrad(frameL + frameW - 28, 18, '#64748b', '#334155', '#0f172a');
+        ctx.fillRect(frameL + frameW - 28, 50, 18, bolsterY - 36);
 
-        const sheared = strokeNorm > 0.78;
-        ctx.fillStyle = '#64748b';
-        ctx.fillRect(punchX - gapPx - dieW + 10, sheetY, dieW + gapPx - 10, sheetH);
-        ctx.fillRect(punchX + punchW, sheetY, dieW + gapPx - 10, sheetH);
+        // Press Crown (top fixed casting)
+        ctx.fillStyle = steelGrad(frameL, frameW, '#334155', '#1f2937', '#111827');
+        ctx.fillRect(frameL, 42, frameW, crownH);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.2;
+        ctx.strokeRect(frameL, 42, frameW, crownH);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(frameL + 1, 43, frameW - 2, 3);
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '700 10px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(`PRESS BAY 01 // ${p.pressCapKn} kN STRAIGHT-SIDE BLANKING`, cx, 65);
 
-        const dropY = sheared ? (strokeNorm - 0.78) * 140 : 0;
-        ctx.fillStyle = '#94a3b8';
+        // Animated piston rods connecting crown to moving ram
+        const ramH = 44;
+        const punchH = 44;
+        const maxTravel = sheetY - (18 + crownH + ramH + punchH - 18);
+        const ramY = 42 + crownH + 6 + strokeNorm * Math.max(20, maxTravel - 22);
+        const punchY = ramY + ramH;
+
+        ctx.fillStyle = steelGrad(cx - 58, 16, '#e2e8f0', '#94a3b8', '#475569');
+        ctx.fillRect(cx - 58, 42 + crownH, 16, ramY - (42 + crownH));
+        ctx.fillStyle = steelGrad(cx + 42, 16, '#e2e8f0', '#94a3b8', '#475569');
+        ctx.fillRect(cx + 42, 42 + crownH, 16, ramY - (42 + crownH));
+
+        // Bolster bed
+        ctx.fillStyle = steelGrad(frameL - 10, frameW + 20, '#334155', '#1e293b', '#0f172a');
+        ctx.fillRect(frameL - 10, bolsterY, frameW + 20, 26);
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.strokeRect(frameL - 10, bolsterY, frameW + 20, 26);
+
+        // Lower Die Shoes (left & right with clearance gap)
+        ctx.fillStyle = steelGrad(punchX - gapPx - dieBlockW, dieBlockW, '#475569', '#1e293b', '#0f172a');
+        ctx.fillRect(punchX - gapPx - dieBlockW, sheetY + sheetH, dieBlockW, bolsterY - (sheetY + sheetH));
+        ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+        ctx.strokeRect(punchX - gapPx - dieBlockW, sheetY + sheetH, dieBlockW, bolsterY - (sheetY + sheetH));
+
+        ctx.fillStyle = steelGrad(punchX + punchW + gapPx, dieBlockW, '#475569', '#1e293b', '#0f172a');
+        ctx.fillRect(punchX + punchW + gapPx, sheetY + sheetH, dieBlockW, bolsterY - (sheetY + sheetH));
+        ctx.strokeRect(punchX + punchW + gapPx, sheetY + sheetH, dieBlockW, bolsterY - (sheetY + sheetH));
+
+        // Animated Coil Feed Rollers (left inlet & right exit)
+        const feedPhase = (state.crankDeg * 2) * Math.PI / 180;
+        const drawRoller = (rx, ry, rr) => {
+          ctx.save();
+          ctx.translate(rx, ry);
+          ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(feedPhase) * -rr * 0.7, Math.sin(feedPhase) * -rr * 0.7);
+          ctx.lineTo(Math.cos(feedPhase) * rr * 0.7, Math.sin(feedPhase) * rr * 0.7);
+          ctx.stroke();
+          ctx.restore();
+        };
+        drawRoller(frameL - 22, sheetY - 11, 11);
+        drawRoller(frameL - 22, sheetY + sheetH + 11, 11);
+        drawRoller(frameL + frameW + 22, sheetY - 11, 11);
+        drawRoller(frameL + frameW + 22, sheetY + sheetH + 11, 11);
+
+        // Moving Sheet Metal Strip with feed ticks
+        const sheared = strokeNorm > 0.74;
+        const stripOffset = (state.crankDeg / 360) * 28;
+        const stripGrad = ctx.createLinearGradient(0, sheetY, 0, sheetY + sheetH);
+        stripGrad.addColorStop(0, '#cbd5e1'); stripGrad.addColorStop(0.5, '#94a3b8'); stripGrad.addColorStop(1, '#475569');
+        ctx.fillStyle = stripGrad;
+        ctx.fillRect(0, sheetY, punchX - gapPx, sheetH);
+        ctx.fillRect(punchX + punchW + gapPx, sheetY, W - (punchX + punchW + gapPx), sheetH);
+
+        // Travelling sheet feed marks
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+        for (let tx = (stripOffset % 28); tx < punchX - gapPx - 4; tx += 28) {
+          ctx.fillRect(tx, sheetY + 2, 2, sheetH - 4);
+        }
+        for (let tx = punchX + punchW + gapPx + (stripOffset % 28); tx < W; tx += 28) {
+          ctx.fillRect(tx, sheetY + 2, 2, sheetH - 4);
+        }
+
+        // Blank dropping cleanly into die cavity
+        const dropY = sheared ? (strokeNorm - 0.74) * 190 : 0;
+        ctx.fillStyle = stripGrad;
         ctx.fillRect(punchX, sheetY + dropY, punchW, sheetH);
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.strokeRect(punchX, sheetY + dropY, punchW, sheetH);
 
-        const burrPx = Math.min(26, p.burrMm * 240);
-        const burrBad = (p.burrMm / p.thickness) * 100 > 5.0;
-        ctx.fillStyle = burrBad ? '#f43f5e' : '#34d399';
+        // Burr defect indicator teeth on sheared edges
+        const burrPct = (p.burrMm / p.thickness) * 100;
+        const burrBad = burrPct > 5.0;
+        const burrPx = Math.min(22, Math.max(2, p.burrMm * 220));
+        ctx.fillStyle = burrBad ? '#f43f5e' : '#22c55e';
         ctx.beginPath();
         ctx.moveTo(punchX, sheetY + sheetH + dropY);
-        ctx.lineTo(punchX + 6, sheetY + sheetH + dropY);
+        ctx.lineTo(punchX + 7, sheetY + sheetH + dropY);
         ctx.lineTo(punchX, sheetY + sheetH + dropY + burrPx);
-        ctx.closePath();
-        ctx.fill();
+        ctx.closePath(); ctx.fill();
         ctx.beginPath();
         ctx.moveTo(punchX + punchW, sheetY + sheetH + dropY);
-        ctx.lineTo(punchX + punchW - 6, sheetY + sheetH + dropY);
+        ctx.lineTo(punchX + punchW - 7, sheetY + sheetH + dropY);
         ctx.lineTo(punchX + punchW, sheetY + sheetH + dropY + burrPx);
-        ctx.closePath();
-        ctx.fill();
+        ctx.closePath(); ctx.fill();
 
-        const grad = ctx.createLinearGradient(0, punchY, 0, punchY + 70);
-        grad.addColorStop(0, '#334155');
-        grad.addColorStop(1, accent);
-        ctx.fillStyle = grad;
-        ctx.fillRect(punchX, punchY, punchW, 68);
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.strokeRect(punchX, punchY, punchW, 68);
+        // Moving Ram / Slide block
+        ctx.fillStyle = steelGrad(frameL + 30, frameW - 60, '#64748b', '#334155', '#1e293b');
+        ctx.fillRect(frameL + 30, ramY, frameW - 60, ramH);
+        ctx.strokeStyle = accent; ctx.lineWidth = 1.6;
+        ctx.strokeRect(frameL + 30, ramY, frameW - 60, ramH);
+        // Machined hazard stripe accent on ram front
+        ctx.fillStyle = accent;
+        ctx.fillRect(frameL + 30, ramY + ramH - 5, frameW - 60, 5);
 
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '600 11px JetBrains Mono, monospace';
-        ctx.fillText(`CLEARANCE: ${p.clearancePct.toFixed(1)}%/side`, 16, 26);
-        ctx.fillStyle = burrBad ? '#fb7185' : '#34d399';
-        ctx.fillText(`BURR: ${p.burrMm.toFixed(3)} mm (${((p.burrMm/p.thickness)*100).toFixed(1)}% t)`, 16, 44);
-        ctx.fillStyle = '#94a3b8';
-        ctx.fillText(`UTS: ${p.uts} MPa | t = ${p.thickness.toFixed(1)} mm`, W - 210, 26);
+        // Hardened Punch Tool
+        const pGrad = ctx.createLinearGradient(0, punchY, 0, punchY + punchH);
+        pGrad.addColorStop(0, '#475569'); pGrad.addColorStop(0.75, '#1e293b'); pGrad.addColorStop(1, accent);
+        ctx.fillStyle = pGrad;
+        ctx.fillRect(punchX, punchY, punchW, punchH);
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1.2;
+        ctx.strokeRect(punchX, punchY, punchW, punchH);
+
+        // Snap-through shear sparks & flash glow!
+        if (strokeNorm > 0.70 && strokeNorm < 0.99) {
+          const sparkAmt = burrBad ? 18 : 9;
+          const intensity = 1 - Math.abs(strokeNorm - 0.80) / 0.20;
+          if (intensity > 0) {
+            ctx.save();
+            // Glow at both shear edges
+            [punchX, punchX + punchW].forEach(ex => {
+              const rg = ctx.createRadialGradient(ex, sheetY + sheetH / 2, 1, ex, sheetY + sheetH / 2, 26);
+              rg.addColorStop(0, burrBad ? 'rgba(244,63,94,0.85)' : 'rgba(251,191,36,0.75)');
+              rg.addColorStop(1, 'rgba(245,158,11,0)');
+              ctx.fillStyle = rg;
+              ctx.beginPath(); ctx.arc(ex, sheetY + sheetH / 2, 26, 0, Math.PI * 2); ctx.fill();
+
+              // Sparks flying outward deterministically from crankDeg
+              for (let s = 0; s < sparkAmt / 2; s++) {
+                const seed = s * 1.7 + Math.round(state.crankDeg) * 0.13;
+                const dir = ex === punchX ? -1 : 1;
+                const ang = (dir === -1 ? Math.PI : 0) + Math.sin(seed * 3.1) * 0.95;
+                const dist = 8 + ((s * 7 + (strokeNorm - 0.70) * 140) % 42);
+                const sx = ex + Math.cos(ang) * dist;
+                const sy = sheetY + sheetH * 0.65 + Math.sin(ang) * dist * 0.6;
+                ctx.strokeStyle = burrBad ? `rgba(251,113,133,${intensity})` : `rgba(253,224,71,${intensity})`;
+                ctx.lineWidth = 1.6;
+                ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - Math.cos(ang) * 7, sy - Math.sin(ang) * 5); ctx.stroke();
+              }
+            });
+            ctx.restore();
+          }
+        }
+
+        // Clean top telemetry HUD pill — zero overlap with press crown/tie-rods
+        ctx.save();
+        ctx.fillStyle = 'rgba(7, 9, 13, 0.9)';
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.lineWidth = 1;
+        ctx.fillRect(14, 12, Math.min(frameW, 430), 22);
+        ctx.strokeRect(14, 12, Math.min(frameW, 430), 22);
+        ctx.textAlign = 'left';
+        ctx.font = '600 10px JetBrains Mono, monospace';
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillText(`CLR ${p.clearancePct.toFixed(1)}%`, 22, 26);
+        ctx.fillStyle = burrBad ? '#fb7185' : '#4ade80';
+        ctx.fillText(`BURR ${p.burrMm.toFixed(3)}mm (${burrPct.toFixed(1)}%t)`, 100, 26);
+        ctx.fillStyle = '#a1a1aa';
+        ctx.fillText(`DP980 · ${p.uts} MPa · t=${p.thickness.toFixed(1)}mm`, 255, 26);
+        ctx.restore();
+
+      // =====================================================
+      // ENGINE 2: TANDEM 5-OP SYNCHRONIZED PRESS LINE
+      // =====================================================
       } else if (state.engine === 'tandem') {
         const p = state.params.tandem;
         const loads = [p.p1Load, p.p2Load, p.p3Load, p.p4Load, p.p5Load];
-        const opLabels = ['OP10', 'OP20', 'OP30', 'OP40', 'OP50'];
-        const colW = (W - 44) / 5;
+        const opLabels = ['OP10 DRAW', 'OP20 TRIM', 'OP30 FLANGE', 'OP40 RESTRIKE', 'OP50 CAM'];
+        const padX = 20;
+        const colW = (W - padX * 2 - 58) / 5;
+        const bedY = stageH - 36;
+
+        // Inter-press transfer rail
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.4)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath(); ctx.moveTo(padX, bedY - 26); ctx.lineTo(padX + colW * 5, bedY - 26); ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Animated part carried between stations
+        const carryProg = (state.crankDeg / 360) * 5;
+        const carryIdx = Math.floor(carryProg);
+        const carryFrac = carryProg - carryIdx;
+        const partX = padX + (carryIdx + carryFrac) * colW + colW * 0.5;
+        const partY = bedY - 26 - Math.sin(carryFrac * Math.PI) * 18;
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(partX - 10, partY - 4, 20, 8);
+
         loads.forEach((ld, i) => {
-          const x = 22 + i * colW + 6;
-          const bw = colW - 12;
-          const phase = (strokeNorm + i * 0.2) % 1;
-          const slideY = 42 + phase * 62;
-          const tilt = (p.cornerSkewPct / 30) * 14 * (i === 0 ? 1 : 0.35);
-          const col = ld > 100 ? '#f43f5e' : ld > 85 ? '#f59e0b' : '#38bdf8';
+          const x = padX + i * colW + 5;
+          const bw = colW - 10;
+          const phase = (strokeNorm + i * 0.18) % 1;
+          const slideY = 44 + phase * (bedY - 122);
+          const tilt = (p.cornerSkewPct / 30) * 12 * (i === 0 ? 1 : 0.35);
+          const col = ld > 100 ? '#f43f5e' : ld > 85 ? '#f59e0b' : '#22c55e';
           const isSel = i === state.activeTandemOp;
 
-          ctx.strokeStyle = isSel ? '#38bdf8' : 'rgba(148,163,184,0.28)';
-          ctx.lineWidth = isSel ? 2.2 : 1;
-          ctx.strokeRect(x, 30, bw, H - 64);
+          // Press housing
+          ctx.fillStyle = isSel ? 'rgba(245, 158, 11, 0.06)' : 'rgba(255,255,255,0.02)';
+          ctx.fillRect(x, 30, bw, bedY - 30);
+          ctx.strokeStyle = isSel ? '#f59e0b' : 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = isSel ? 2 : 1;
+          ctx.strokeRect(x, 30, bw, bedY - 30);
 
+          // Moving tilted slide
           ctx.fillStyle = col;
           ctx.beginPath();
-          ctx.moveTo(x + 5, slideY);
-          ctx.lineTo(x + bw - 5, slideY + tilt);
-          ctx.lineTo(x + bw - 5, slideY + 24 + tilt);
-          ctx.lineTo(x + 5, slideY + 24);
-          ctx.closePath();
-          ctx.fill();
+          ctx.moveTo(x + 6, slideY);
+          ctx.lineTo(x + bw - 6, slideY + tilt);
+          ctx.lineTo(x + bw - 6, slideY + 26 + tilt);
+          ctx.lineTo(x + 6, slideY + 26);
+          ctx.closePath(); ctx.fill();
 
-          ctx.fillStyle = '#1e293b';
-          ctx.fillRect(x + 5, H - 54, bw - 10, 16);
+          // Lower bolster die
+          ctx.fillStyle = steelGrad(x + 6, bw - 12);
+          ctx.fillRect(x + 6, bedY - 16, bw - 12, 16);
 
-          ctx.fillStyle = isSel ? '#7dd3fc' : '#e2e8f0';
-          ctx.font = '600 10.5px JetBrains Mono, monospace';
-          ctx.fillText(`${opLabels[i]} ${ld}%`, x + 6, H - 14);
+          // Vertical load meter bar inside station
+          const barH = Math.max(4, ((bedY - 56) * Math.min(115, ld)) / 115);
+          ctx.fillStyle = 'rgba(255,255,255,0.08)';
+          ctx.fillRect(x + bw - 9, 44, 4, bedY - 64);
+          ctx.fillStyle = col;
+          ctx.fillRect(x + bw - 9, (bedY - 20) - barH * 0.72, 4, barH * 0.72);
+
+          ctx.fillStyle = isSel ? '#fde68a' : '#cbd5e1';
+          ctx.font = '600 9.5px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+          ctx.fillText(opLabels[i], x + bw / 2, bedY + 14);
+          ctx.fillStyle = col;
+          ctx.fillText(`${ld}%`, x + bw / 2, bedY + 26);
         });
-        ctx.fillStyle = p.transferMarginDeg < 0 ? '#fb7185' : '#34d399';
-        ctx.font = '600 11px JetBrains Mono, monospace';
-        ctx.fillText(`INTER-PRESS ROBOT MARGIN: ${p.transferMarginDeg}° | SKEW: ${p.cornerSkewPct}%`, 18, 20);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = p.transferMarginDeg < 0 ? '#fb7185' : '#4ade80';
+        ctx.font = '600 10.5px JetBrains Mono, monospace';
+        ctx.fillText(`INTER-PRESS ROBOT MARGIN: ${p.transferMarginDeg}°  |  CORNER SKEW: ${p.cornerSkewPct}%`, 18, 22);
+
+      // =====================================================
+      // ENGINE 3: 3D TRANSFER PRESS (4-STEP BAR MOTION)
+      // =====================================================
       } else if (state.engine === 'transfer') {
         const p = state.params.transfer;
-        const barY = H * 0.52 + Math.sin(rad) * 28;
-        const barX = 40 + Math.cos(rad) * 24;
-        const slideY = 26 + strokeNorm * 72;
-        ctx.fillStyle = '#334155';
-        ctx.fillRect(50, slideY, W - 100, 34);
-        ctx.strokeStyle = accent;
-        ctx.strokeRect(50, slideY, W - 100, 34);
+        const bedY = stageH - 38;
+        const barY = stageH * 0.56 + Math.sin(rad) * 32;
+        const barX = 48 + Math.cos(rad) * 28;
+        const slideY = 38 + strokeNorm * 88;
+        const barCol = p.crankMarginDeg < 0 ? '#f43f5e' : '#f59e0b';
 
-        ctx.fillStyle = p.crankMarginDeg < 0 ? '#f43f5e' : '#38bdf8';
-        ctx.fillRect(barX, barY, W - 110, 12);
+        // Main slide ram
+        ctx.fillStyle = steelGrad(54, W - 140, '#64748b', '#334155', '#1e293b');
+        ctx.fillRect(54, slideY, W - 140, 38);
+        ctx.strokeStyle = accent; ctx.lineWidth = 1.6;
+        ctx.strokeRect(54, slideY, W - 140, 38);
+
+        // Articulated transfer bar rail
+        ctx.fillStyle = barCol;
+        ctx.fillRect(barX, barY, W - 150, 12);
         for (let i = 0; i < 4; i++) {
-          const fx = barX + 24 + i * ((W - 180) / 3);
-          ctx.fillRect(fx, barY - 10, 14, 10);
-          ctx.fillStyle = '#94a3b8';
-          ctx.fillRect(fx - 8, H - 56, 32, 18);
-          ctx.fillStyle = p.crankMarginDeg < 0 ? '#f43f5e' : '#38bdf8';
+          const fx = barX + 30 + i * ((W - 220) / 3);
+          // Gripper fingers
+          ctx.fillStyle = barCol;
+          ctx.fillRect(fx, barY - 12, 16, 12);
+          // Carried blank
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillRect(fx - 12, barY - 18, 40, 5);
+          // Stationary lower die nest
+          ctx.fillStyle = steelGrad(fx - 18, 52);
+          ctx.fillRect(fx - 18, bedY - 16, 52, 16);
         }
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = '600 11px JetBrains Mono, monospace';
-        ctx.fillText(`BED LOAD: ${p.bedLoadPct}% | MOMENT: ${p.eccentricMomentPct}% | CRANK MARGIN: ${p.crankMarginDeg}°`, 18, 20);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '600 10.5px JetBrains Mono, monospace';
+        ctx.fillText(`BED LOAD: ${p.bedLoadPct}%  |  ECCENTRIC MOMENT: ${p.eccentricMomentPct}%  |  MARGIN: ${p.crankMarginDeg}°`, 18, 22);
+
+      // =====================================================
+      // ENGINE 4: HOT STAMPING 22MnB5 (THERMAL + QUENCH STEAM)
+      // =====================================================
       } else {
         const p = state.params.hot_stamping;
-        const blankY = H * 0.56;
-        const dieY = 30 + strokeNorm * (blankY - 68);
-        const quenchProgress = Math.max(0, (strokeNorm - 0.5) * 2);
+        const blankY = stageH * 0.62;
+        const dieY = 38 + strokeNorm * (blankY - 82);
+        const quench = Math.max(0, (strokeNorm - 0.45) * 1.8);
         const isMartensite = p.quenchRateCs >= 27 && p.hrc >= 44;
-        const r = Math.round(249 - quenchProgress * (isMartensite ? 193 : 60));
-        const g = Math.round(115 + quenchProgress * (isMartensite ? 74 : 20));
-        const b = Math.round(22 + quenchProgress * (isMartensite ? 226 : 30));
+        const r = Math.round(249 - quench * (isMartensite ? 175 : 55));
+        const g = Math.round(95 + quench * (isMartensite ? 105 : 25));
+        const b = Math.round(20 + quench * (isMartensite ? 210 : 30));
+        const bx = W * 0.16;
+        const bw = W * 0.62;
 
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(W * 0.18, dieY, W * 0.64, 42);
-        ctx.fillRect(W * 0.18, blankY + 18, W * 0.64, 42);
-        ctx.fillStyle = '#0ea5e9';
-        for (let i = 0; i < 6; i++) {
-          const cx = W * 0.24 + i * ((W * 0.52) / 5);
-          ctx.beginPath(); ctx.arc(cx, dieY + 21, 5, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(cx, blankY + 39, 5, 0, Math.PI * 2); ctx.fill();
+        // Water-cooled upper & lower die castings
+        ctx.fillStyle = steelGrad(bx, bw, '#475569', '#1e293b', '#0f172a');
+        ctx.fillRect(bx, dieY, bw, 46);
+        ctx.fillRect(bx, blankY + 18, bw, 46);
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.strokeRect(bx, dieY, bw, 46);
+        ctx.strokeRect(bx, blankY + 18, bw, 46);
+
+        // Pulsing coolant channels inside dies
+        const coolPulse = (Math.sin(state.crankDeg * 0.14) + 1) / 2;
+        for (let i = 0; i < 7; i++) {
+          const cx = bx + 28 + i * ((bw - 56) / 6);
+          ctx.fillStyle = `rgba(56, 189, 248, ${0.45 + 0.5 * coolPulse})`;
+          ctx.beginPath(); ctx.arc(cx, dieY + 23, 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx, blankY + 41, 5.5, 0, Math.PI * 2); ctx.fill();
         }
-        ctx.fillStyle = `rgb(${r},${g},${b})`;
-        ctx.shadowColor = `rgba(${r},${g},${b},0.65)`;
-        ctx.shadowBlur = 18;
-        ctx.fillRect(W * 0.20, blankY, W * 0.60, 14);
-        ctx.shadowBlur = 0;
 
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = '600 11px JetBrains Mono, monospace';
-        ctx.fillText(`22MnB5: ${p.furnaceTempC}°C | QUENCH: ${p.quenchRateCs} °C/s | HARDNESS: ${p.hrc} HRC`, 18, 22);
-        ctx.fillStyle = isMartensite ? '#34d399' : '#fb7185';
-        ctx.fillText(isMartensite ? 'MICROSTRUCTURE: FULL MARTENSITE VERIFIED' : 'WARNING: INCOMPLETE MARTENSITE TRANSFORMATION', 18, H - 14);
+        // Glowing 22MnB5 boron steel blank
+        ctx.save();
+        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        ctx.shadowColor = `rgba(${r},${g},${b},0.8)`;
+        ctx.shadowBlur = 24;
+        ctx.fillRect(bx + 12, blankY, bw - 24, 15);
+        ctx.restore();
+
+        // Rising quench steam wisps during die closure
+        if (quench > 0.15) {
+          for (let s = 0; s < 10; s++) {
+            const sx = bx + 24 + s * ((bw - 48) / 9);
+            const rise = ((state.crankDeg * 0.8 + s * 19) % 44);
+            ctx.fillStyle = `rgba(226, 232, 240, ${0.22 * quench * (1 - rise / 44)})`;
+            ctx.beginPath();
+            ctx.arc(sx + Math.sin(rise * 0.2 + s) * 6, blankY - rise, 6 + rise * 0.18, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '600 10.5px JetBrains Mono, monospace';
+        ctx.fillText(`22MnB5: ${p.furnaceTempC}°C  |  QUENCH: ${p.quenchRateCs} °C/s  |  ${p.hrc} HRC`, 18, 22);
+        ctx.fillStyle = isMartensite ? '#4ade80' : '#fb7185';
+        ctx.fillText(isMartensite ? 'MICROSTRUCTURE: FULL MARTENSITE VERIFIED' : 'WARNING: INCOMPLETE MARTENSITE TRANSFORMATION', 18, stageH - 12);
       }
 
-      ctx.save();
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.24)';
-      ctx.font = '700 10px JetBrains Mono, monospace';
+      // Draw crisp rotary crank dial (top-right, safe margin)
+      drawCrankDial(W - 44, 46, 24);
+
+      // =====================================================
+      // BOTTOM STRIP: LIVE TONNAGE / LOAD OSCILLOSCOPE TRACE
+      // =====================================================
+      const wy = stageH + 4;
+      ctx.fillStyle = '#06080c';
+      ctx.fillRect(0, wy, W, waveH + 4);
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.beginPath(); ctx.moveTo(0, wy); ctx.lineTo(W, wy); ctx.stroke();
+
+      // 85% warn & 100% max threshold lines
+      const warnY = wy + waveH * 0.32;
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.28)'; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(0, warnY); ctx.lineTo(W, warnY); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Live scrolling waveform driven by crankDeg + gate severity
+      const amp = isBlock ? waveH * 0.42 : isWarn ? waveH * 0.34 : waveH * 0.26;
+      const playX = ((state.crankDeg / 360) * (W - 24)) + 12;
+      ctx.strokeStyle = accent; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let x = 12; x < W - 12; x += 3) {
+        const deg = ((x - 12) / (W - 24)) * 360;
+        const r = (deg * Math.PI) / 180;
+        const peak = Math.pow(Math.max(0, Math.sin(r - Math.PI / 2)), 4);
+        const y = (wy + waveH - 10) - peak * amp;
+        if (x === 12) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Playhead marker
+      ctx.strokeStyle = '#f4f4f5'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(playX, wy + 2); ctx.lineTo(playX, wy + waveH - 4); ctx.stroke();
+
+      ctx.fillStyle = '#a1a1aa'; ctx.font = '600 9px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+      ctx.fillText('LIVE TONNAGE ENVELOPE', 12, wy + 13);
       ctx.textAlign = 'right';
-      ctx.fillText('© NIKHIL BHOITE · STAMPING EXPERT', W - 12, H - 10);
-      ctx.restore();
+      ctx.fillStyle = accent;
+      ctx.fillText(isBlock ? 'INTERLOCK TRIPPED · E-STOP' : isWarn ? 'MARGIN WATCH · REVIEW' : 'NOMINAL · PRESS OK', W - 12, wy + 13);
+
       ctx.restore();
     }
 
