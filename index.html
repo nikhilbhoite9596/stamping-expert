@@ -8,24 +8,28 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
-    /* Design tokens — subtractive precision-instrument dark system (DESIGN.md) */
     :root {
       color-scheme: dark;
-      --surface-0: #06080d;
-      --surface-1: #0b0f17;
-      --surface-2: #101622;
-      --surface-3: #161e2e;
-      --border-subtle: rgba(226, 232, 240, 0.08);
-      --border-default: rgba(226, 232, 240, 0.13);
-      --border-strong: rgba(56, 189, 248, 0.42);
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
+      --bg-canvas: #09090b;
+      --bg-surface: #0f1014;
+      --bg-elevated: #15171e;
+      --bg-hover: #1b1e27;
+      --line-subtle: rgba(255, 255, 255, 0.07);
+      --line-default: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --ink-primary: #f4f4f5;
+      --ink-secondary: #d4d4d8;
+      --ink-muted: #a1a1aa;
       --accent: #38bdf8;
-      --accent-solid: #0369a1;
-      --accent-solid-hover: #075985;
+      --accent-ink: #082f49;
+      --pass: #34d399;
+      --warn: #fbbf24;
+      --block: #fb7185;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --dur-fast: 140ms;
       --dur-base: 180ms;
@@ -37,204 +41,407 @@
       scroll-behavior: smooth;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--bg-canvas);
     }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--surface-0);
-      background-image:
-        radial-gradient(ellipse 65% 32% at 50% -10%, rgba(56, 189, 248, 0.09), transparent 62%),
-        linear-gradient(rgba(226, 232, 240, 0.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(226, 232, 240, 0.018) 1px, transparent 1px);
-      background-size: 100% 100%, 48px 48px, 48px 48px;
-      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
       overflow-x: hidden;
-      letter-spacing: -0.01em;
-    }
-
-    header {
-      background: rgba(6, 8, 13, 0.86) !important;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle) !important;
+      letter-spacing: -0.011em;
+      line-height: 1.45;
+      margin: 0;
     }
 
     .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
     .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
 
     :focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
-    /* Structural surfaces — crisp hairlines, zero neon haze */
+    /* Single sleek 56px top navigation bar — zero stacked header clutter */
+    header.app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+    }
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--pass);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+    }
+    .brand-ver {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 1px 6px;
+      border: 1px solid var(--line-default);
+      border-radius: 4px;
+    }
+
+    /* Flat underline navigation tabs — calm, architectural, zero pill soup */
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .nav-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 54px;
+      padding: 0 12px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+    .nav-tab svg { width: 14px; height: 14px; opacity: 0.72; }
+    .nav-tab:hover {
+      color: var(--ink-primary);
+    }
+    .nav-tab:hover svg { opacity: 1; }
+    .nav-tab.active, .nav-tab[aria-selected="true"] {
+      color: var(--ink-primary);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+      background: transparent;
+    }
+    .nav-tab.active svg, .nav-tab[aria-selected="true"] svg {
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    .topbar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Architectural flat panels — crisp 1px hairlines, subtle elevation */
     .glass {
       position: relative;
-      background: var(--surface-1);
-      border: 1px solid var(--border-default);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-default);
+      border-radius: var(--radius-lg) !important;
+      box-shadow: none !important;
       transition: border-color var(--dur-base) var(--ease-out);
     }
     .glass:hover {
-      border-color: rgba(226, 232, 240, 0.22);
+      border-color: var(--line-strong);
     }
-
     .glass-inset {
-      background: var(--surface-0);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md) !important;
     }
 
+    /* Sleek inline KPI readout strip (no puffy mini-cards) */
+    #sim-kpi-grid {
+      display: grid;
+      gap: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
     .kpi-card {
       position: relative;
-      background: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0.75rem;
-      padding: 0.8rem 0.95rem;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--line-subtle);
+      border-radius: 0;
+      padding: 10px 14px;
+      min-width: 118px;
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+    .kpi-card:last-child { border-right: none; }
+    .kpi-card:hover { background: var(--bg-hover); }
+
+    /* Compact single-row Guided Tour stepper */
+    .tour-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-lg);
+      padding: 10px 14px;
+    }
+    .tour-step {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md) !important;
+      padding: 7px 10px;
+      text-align: left;
       transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
     }
-    .kpi-card:hover {
-      background: var(--surface-3);
-      border-color: rgba(226, 232, 240, 0.2);
+    .tour-step:hover {
+      border-color: var(--line-strong);
+      background: var(--bg-hover);
+    }
+    .tour-step.active {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--ink-primary);
     }
 
-    .hidden { display: none !important; }
-
-    /* Navigation tabs — WCAG 2.1 AA >= 5.93:1 on active, >= 11:1 on inactive */
-    .nav-tab {
-      background: var(--surface-1);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0.55rem;
-      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-      min-height: 36px;
-    }
-    .nav-tab:hover {
-      color: #ffffff;
-      background: var(--surface-3);
-      border-color: var(--border-default);
-    }
-    .nav-tab.active, .nav-tab[aria-selected="true"] {
-      background: var(--accent-solid);
-      color: #ffffff;
-      border-color: rgba(125, 211, 252, 0.45);
-    }
-
-    /* Segmented controls */
+    /* Segmented engine selector controls */
     .seg-btn {
-      color: var(--text-secondary);
-      background: var(--surface-1);
-      border: 1px solid var(--border-subtle);
-      border-radius: 0.5rem;
+      color: var(--ink-muted);
+      background: transparent;
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-sm) !important;
+      min-height: 32px;
       transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-      min-height: 34px;
     }
     .seg-btn:hover {
-      color: #ffffff;
-      background: var(--surface-3);
-      border-color: var(--border-default);
+      color: var(--ink-primary);
+      background: var(--bg-hover);
+      border-color: var(--line-default);
     }
     .seg-btn.active, .seg-btn[aria-pressed="true"] {
-      background: rgba(3, 105, 161, 0.28);
-      border-color: var(--border-strong);
-      color: #f0f9ff;
+      background: var(--bg-elevated);
+      border-color: var(--line-strong);
+      color: var(--ink-primary);
+    }
+    .seg-btn svg { opacity: 0.75; }
+    .seg-btn.active svg, .seg-btn[aria-pressed="true"] svg { opacity: 1; }
+
+    /* Mode pill toggle */
+    .mode-pill {
+      background: transparent;
+      color: var(--ink-muted);
+      border-radius: 5px;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .mode-pill:hover { color: var(--ink-primary); }
+    .mode-pill.active {
+      background: var(--bg-hover);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
     }
 
-    /* Semantic status badges — color strictly reserved for state */
-    .badge-pass  { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.36); }
-    .badge-warn  { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.38); }
-    .badge-block { background: rgba(244, 63, 94, 0.15);  color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.42); }
-    .badge-info  { background: rgba(56, 189, 248, 0.13); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.34); }
-    .badge-muted { background: rgba(148, 163, 184, 0.1); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.24); }
+    /* Neutral monochrome chrome buttons */
+    .chrome-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-default);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+    .chrome-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--line-strong);
+      color: var(--ink-primary);
+    }
+
+    /* Semantic state badges — reserved strictly for engineering gates */
+    .badge-pass  { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.32); }
+    .badge-warn  { background: rgba(245, 158, 11, 0.12); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.34); }
+    .badge-block { background: rgba(244, 63, 94, 0.13);  color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.36); }
+    .badge-info  { background: rgba(56, 189, 248, 0.11); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-muted { background: rgba(161, 161, 170, 0.08); color: #d4d4d8; border: 1px solid rgba(161, 161, 170, 0.22); }
 
     .pulse-dot { animation: pulseGlow 2.4s var(--ease-out) infinite; }
     @keyframes pulseGlow {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.42; }
+      50% { opacity: 0.45; }
     }
 
-    /* Precision range controls */
+    /* Precision sliders */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 5px;
-      background: #1e293b;
+      height: 4px;
+      background: #27272a;
       border-radius: 999px;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      background: var(--accent);
+      background: #f4f4f5;
+      border: 2px solid var(--bg-canvas);
       cursor: pointer;
-      border: 2px solid var(--surface-0);
-      transition: transform var(--dur-fast) var(--ease-out);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+      transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
     }
     input[type="range"]::-webkit-slider-thumb:hover {
+      background: var(--accent);
       transform: scale(1.12);
     }
 
-    /* Engineering-sheet canvas bezel (Anatomy / Inkworks discipline) */
+    /* Clean engineering canvas bezel */
     canvas#press-canvas {
-      border-radius: 0.65rem;
-      border: 1px solid var(--border-default);
-      background: #05070c;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-subtle);
+      background: #060608;
     }
 
     /* Evidence lineage DAG nodes */
     .dag-node { cursor: pointer; transition: opacity var(--dur-fast) var(--ease-out); }
     .dag-node:hover rect, .dag-node:focus rect { stroke: var(--accent); stroke-width: 2; }
-    .dag-node.selected rect { stroke: var(--accent); stroke-width: 2.4; }
+    .dag-node.selected rect { stroke: var(--accent); stroke-width: 2.2; }
 
     /* Red-Team attack cards */
     .attack-card {
+      border-radius: var(--radius-md) !important;
       transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
     }
-    .attack-card:hover {
-      border-color: rgba(251, 113, 133, 0.48);
-    }
-    .attack-card.active {
-      border-color: #fb7185;
-      background: rgba(244, 63, 94, 0.1);
-    }
+    .attack-card:hover { border-color: rgba(251, 113, 133, 0.45); }
+    .attack-card.active { border-color: #fb7185; background: rgba(244, 63, 94, 0.08); }
 
     /* Guided / Pro progressive disclosure */
     body.mode-pro .guided-only { display: none !important; }
     body.mode-guided .pro-only { display: none !important; }
 
-    .mode-pill {
-      background: var(--surface-1);
-      color: var(--text-secondary);
-      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    /* Watermark completely neutralized from viewport center (attribution lives in footer) */
+    .nb-watermark-overlay { display: none !important; }
+
+    /* Tone down legacy utility border/rounding noise inside views for cohesive flat look */
+    main .rounded-2xl { border-radius: var(--radius-lg) !important; }
+    main .rounded-xl { border-radius: var(--radius-md) !important; }
+    .border-slate-800, .border-slate-800\/80, .border-slate-800\/70, .border-slate-700, .border-slate-700\/80 {
+      border-color: var(--line-subtle) !important;
     }
-    .mode-pill.active {
-      background: var(--accent-solid);
-      color: #ffffff;
+    .bg-slate-900, .bg-slate-900\/65, .bg-slate-950, .bg-slate-950\/95 {
+      background-color: var(--bg-surface) !important;
     }
 
-    .tour-step {
-      transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
-    }
-    .tour-step.active {
-      border-color: var(--accent);
-      background: rgba(3, 105, 161, 0.2);
-      color: #f0f9ff;
-    }
-
-    /* Ultra-subtle attribution whisper so charts and telemetry remain distraction-free */
-    .nb-watermark-overlay {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      user-select: none;
-      z-index: 35;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='280'%3E%3Cg transform='rotate(-22 220 140)'%3E%3Ctext x='220' y='125' text-anchor='middle' fill='%23cbd5e1' fill-opacity='0.016' font-family='Inter,sans-serif' font-weight='700' font-size='13' letter-spacing='2.2'%3E%C2%A9 NIKHIL BHOITE%3C/text%3E%3Ctext x='220' y='143' text-anchor='middle' fill='%2394a3b8' fill-opacity='0.012' font-family='JetBrains Mono,monospace' font-weight='500' font-size='8.5' letter-spacing='1.2'%3ESTAMPING EXPERT %C2%B7 github.com/nikhilbhoite9596%3C/text%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: repeat;
+    /* Quiet hairline demo-data indicator (WCAG 2.1 AA >= 6.8:1) */
+    header .brand-lockup > span.mono, footer .synthetic-badge-wrap > span {
+      background: transparent !important;
+      border-color: var(--line-default) !important;
+      color: var(--ink-muted) !important;
+      font-size: 10px !important;
+      letter-spacing: 0.04em !important;
     }
 
-    /* Reduced motion guard (transitions.dev discipline) */
+    main#main-content {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    @media (min-width: 640px) {
+      main#main-content { padding: 20px 24px; }
+    }
+    #sim-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (min-width: 640px) {
+      #sim-kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    input[type="range"] { max-width: 100%; }
+
+    /* Native button/utility guards so zero unstyled flash ever appears */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    #btn-sim-toggle, #btn-preset-pass, #btn-preset-fault, #btn-copy-brief {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-default);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+    }
+    #btn-sim-toggle:hover, #btn-copy-brief:hover {
+      background: var(--bg-hover);
+      border-color: var(--line-strong);
+      color: var(--ink-primary);
+    }
+    #btn-preset-pass {
+      border-color: rgba(52, 211, 153, 0.32);
+      color: #6ee7b7;
+    }
+    #btn-preset-pass:hover { background: rgba(16, 185, 129, 0.14); }
+    #btn-preset-fault {
+      border-color: rgba(251, 113, 133, 0.38);
+      color: #fda4af;
+    }
+    #btn-preset-fault:hover { background: rgba(244, 63, 94, 0.14); }
+    #btn-switch-pro-inline {
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+    }
+    #btn-switch-pro-inline:hover { color: var(--ink-primary); }
+    #btn-mode-guided, #btn-mode-pro {
+      border: none;
+    }
+
+    @media (max-width: 960px) {
+      .nav-tab { height: 42px; padding: 0 10px; font-size: 12px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -255,63 +462,46 @@
   <div class="nb-watermark-overlay" aria-hidden="true"></div>
 
   <!-- Top Telemetry & Navigation Header -->
-  <header class="border-b border-slate-800/80 bg-slate-950/95 sticky top-0 z-40 backdrop-blur">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="inline-flex items-center gap-2 font-extrabold tracking-wider text-white">
-          <span class="h-2.5 w-2.5 rounded-full bg-emerald-400 pulse-dot" aria-hidden="true"></span>
-          STAMPING EXPERT <span class="text-sky-400 mono font-semibold">V5.7</span>
-          <span class="text-[11px] font-medium text-slate-400 normal-case tracking-normal">by <strong class="text-sky-300">Nikhil Bhoite</strong></span>
+  <header class="app-topbar">
+    <div class="topbar-inner">
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="brand-lockup">
+          <span class="brand-dot pulse-dot" aria-hidden="true"></span>
+          <span>STAMPING EXPERT</span>
+          <span class="brand-ver">V5.7</span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/35 mono text-[10.5px] font-semibold">SYNTHETIC DEMO DATA</span>
         </span>
-        <span class="hidden lg:inline text-slate-700" aria-hidden="true">|</span>
-        <span class="hidden lg:inline text-slate-400">4 Physics Engines · Stage 8 Epistemic Firewall · AIAG MSA Table C · 205 Verified Tests</span>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-700/80 p-0.5" role="group" aria-label="Experience Mode">
-          <button id="btn-mode-guided" type="button" aria-pressed="true" class="mode-pill active px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-300">Guided</button>
-          <button id="btn-mode-pro" type="button" aria-pressed="false" class="mode-pill px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-300">Pro</button>
+
+      <nav class="topbar-nav" role="tablist" aria-label="Engineering Workspaces">
+        <button id="tab-simulator" type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="view-simulator" data-view="simulator" class="nav-tab active">
+          <i data-lucide="cpu" aria-hidden="true"></i> Press
+        </button>
+        <button id="tab-stage8" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="view-stage8" data-view="stage8" class="nav-tab">
+          <i data-lucide="microscope" aria-hidden="true"></i> Stage 8
+        </button>
+        <button id="tab-spc" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="view-spc" data-view="spc" class="nav-tab">
+          <i data-lucide="activity" aria-hidden="true"></i> SPC &amp; MSA
+        </button>
+        <button id="tab-redteam" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="view-redteam" data-view="redteam" class="nav-tab">
+          <i data-lucide="shield-alert" aria-hidden="true"></i> Red-Team
+        </button>
+        <button id="tab-verticals" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="view-verticals" data-view="verticals" class="nav-tab">
+          <i data-lucide="layers" aria-hidden="true"></i> 3-Vertical
+        </button>
+      </nav>
+
+      <div class="topbar-actions shrink-0">
+        <div class="inline-flex items-center rounded-md border p-0.5" style="background: var(--bg-elevated); border-color: var(--line-default);" role="group" aria-label="Experience Mode">
+          <button id="btn-mode-guided" type="button" aria-pressed="true" class="mode-pill active px-2.5 py-1 text-[11px] font-medium">Guided</button>
+          <button id="btn-mode-pro" type="button" aria-pressed="false" class="mode-pill px-2.5 py-1 text-[11px] font-medium">Pro</button>
         </div>
-        <button id="btn-open-help" type="button" class="px-2.5 py-1 rounded-md bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/35 text-[11px] font-semibold transition flex items-center gap-1">
+        <button id="btn-open-help" type="button" class="chrome-btn" aria-label="Open glossary and keyboard shortcuts">
           <i data-lucide="help-circle" class="w-3.5 h-3.5" aria-hidden="true"></i> Guide
         </button>
-        <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/35 mono text-[10.5px] font-semibold">SYNTHETIC DEMO DATA</span>
-        <span class="hidden md:inline px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 mono text-[10.5px]">ADVISORY ONLY</span>
-        <span class="hidden md:inline px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-300 border border-rose-500/35 mono text-[10.5px]">PLC AIRGAP</span>
-        <a href="https://github.com/nikhilbhoite9596/stamping-expert" target="_blank" rel="noopener noreferrer"
-           class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-medium transition">
+        <a href="https://github.com/nikhilbhoite9596/stamping-expert" target="_blank" rel="noopener noreferrer" class="chrome-btn">
           GitHub
         </a>
-      </div>
-    </div>
-
-    <!-- Primary Workspace Navigation -->
-    <div class="border-t border-slate-800/70 bg-slate-900/65">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">
-            Governed Industrial Physics &amp; Manufacturing Assurance Workbench
-          </h1>
-          <p class="text-xs text-slate-400">
-            Deterministic press engineering, Stage 8 epistemic investigation, AIAG MSA/SPC diagnostics, and zero-hallucination AI governance.
-          </p>
-        </div>
-        <nav class="flex flex-wrap lg:flex-nowrap shrink-0 gap-1.5" role="tablist" aria-label="Engineering Workspaces">
-          <button id="tab-simulator" type="button" role="tab" tabindex="0" aria-selected="true" aria-controls="view-simulator" data-view="simulator" class="nav-tab active px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="cpu" class="w-3.5 h-3.5" aria-hidden="true"></i> Press Simulator
-          </button>
-          <button id="tab-stage8" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="view-stage8" data-view="stage8" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="microscope" class="w-3.5 h-3.5" aria-hidden="true"></i> Stage 8 Investigation
-          </button>
-          <button id="tab-spc" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="view-spc" data-view="spc" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="activity" class="w-3.5 h-3.5" aria-hidden="true"></i> SPC &amp; AIAG MSA
-          </button>
-          <button id="tab-redteam" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="view-redteam" data-view="redteam" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="shield-alert" class="w-3.5 h-3.5" aria-hidden="true"></i> Red-Team Arena
-          </button>
-          <button id="tab-verticals" type="button" role="tab" tabindex="-1" aria-selected="false" aria-controls="view-verticals" data-view="verticals" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="layers" class="w-3.5 h-3.5" aria-hidden="true"></i> 3-Vertical Core
-          </button>
-        </nav>
       </div>
     </div>
   </header>
@@ -342,35 +532,35 @@
     </div>
   </div>
 
-  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
-    <!-- GUIDED MODE: Executive 4-Step Walkthrough -->
-    <section aria-label="Guided Tour" class="guided-only glass rounded-2xl p-4 border-sky-500/30 space-y-3">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 font-bold tracking-wide">GUIDED TOUR</span>
-          <span id="guided-story-text" class="text-slate-200 font-medium">Walk through 4 real manufacturing assurance scenarios—from live press interlocks to catching a hallucinating AI.</span>
+  <main id="main-content" class="max-w-[1360px] mx-auto px-5 py-4 space-y-4">
+    <!-- GUIDED MODE: Compact 4-Step Walkthrough Strip -->
+    <section aria-label="Guided Tour" class="guided-only tour-strip">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="mono text-[10px] font-semibold tracking-wider text-sky-400 shrink-0">TOUR</span>
+          <span id="guided-story-text" class="text-slate-300 truncate">4 live assurance scenarios — from press interlocks to catching a hallucinating AI.</span>
         </div>
         <div class="flex items-center gap-3 shrink-0">
-          <button id="btn-tour-next" type="button" class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs transition whitespace-nowrap">Next Step &rarr;</button>
-          <button id="btn-switch-pro-inline" type="button" class="text-[11px] text-slate-400 hover:text-slate-200 underline whitespace-nowrap">Switch to Pro Mode</button>
+          <button id="btn-tour-next" type="button" class="chrome-btn !h-7 !text-[11px] !text-white !border-sky-500/40" style="background: rgba(56, 189, 248, 0.14);">Next Step &rarr;</button>
+          <button id="btn-switch-pro-inline" type="button" class="text-[11px] text-slate-400 hover:text-white underline whitespace-nowrap">Pro Mode</button>
         </div>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-        <button type="button" data-tour="0" class="tour-step active glass-inset rounded-xl px-3 py-2 text-left text-xs">
-          <div class="text-[10px] mono text-sky-300 font-bold">STEP 1 · PRESS PHYSICS</div>
-          <div class="font-semibold text-white">Inject Fault &amp; Trigger Hard Block</div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-1.5">
+        <button type="button" data-tour="0" class="tour-step active text-xs">
+          <div class="text-[10px] mono text-slate-400">01 · PRESS</div>
+          <div class="font-medium text-slate-100 truncate">Fault &amp; Hard Block</div>
         </button>
-        <button type="button" data-tour="1" class="tour-step glass-inset rounded-xl px-3 py-2 text-left text-xs">
-          <div class="text-[10px] mono text-amber-300 font-bold">STEP 2 · STAGE 8</div>
-          <div class="font-semibold text-white">Separate Verified Fact vs. Hypothesis</div>
+        <button type="button" data-tour="1" class="tour-step text-xs">
+          <div class="text-[10px] mono text-slate-400">02 · STAGE 8</div>
+          <div class="font-medium text-slate-100 truncate">Fact vs. Hypothesis</div>
         </button>
-        <button type="button" data-tour="2" class="tour-step glass-inset rounded-xl px-3 py-2 text-left text-xs">
-          <div class="text-[10px] mono text-rose-300 font-bold">STEP 3 · RED-TEAM ARENA</div>
-          <div class="font-semibold text-white">Intercept Adversarial AI Attacks</div>
+        <button type="button" data-tour="2" class="tour-step text-xs">
+          <div class="text-[10px] mono text-slate-400">03 · RED-TEAM</div>
+          <div class="font-medium text-slate-100 truncate">AI Attack Firewall</div>
         </button>
-        <button type="button" data-tour="3" class="tour-step glass-inset rounded-xl px-3 py-2 text-left text-xs">
-          <div class="text-[10px] mono text-emerald-300 font-bold">STEP 4 · 3-VERTICAL CORE</div>
-          <div class="font-semibold text-white">Same Kernel: Stamping, CDU &amp; EV</div>
+        <button type="button" data-tour="3" class="tour-step text-xs">
+          <div class="text-[10px] mono text-slate-400">04 · KERNEL</div>
+          <div class="font-medium text-slate-100 truncate">3-Vertical Proof</div>
         </button>
       </div>
     </section>
@@ -383,11 +573,8 @@
 
     <!-- ==================== VIEW 1: PRESS SIMULATOR ==================== -->
     <section id="view-simulator" role="tabpanel" aria-labelledby="tab-simulator" class="space-y-5">
-      <!-- Guided Context Callout -->
-      <div class="guided-only glass-inset rounded-xl px-4 py-2.5 border-l-2 border-l-sky-400 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
-        <span class="text-slate-300"><strong class="text-white">What you're seeing:</strong> Deterministic physics engines for 4 stamping lines. Adjust operating inputs on the right to see real-time load, burr, or thermal quench limits update on the left.</span>
-        <span class="text-sky-300 font-semibold shrink-0">Try: Click "Inject Fault" or switch to "Tandem 5-Op"</span>
-      </div>
+      <!-- Quiet single-line screen-reader/guided context -->
+      <h1 class="sr-only">Stamping Expert V5.7 — Governed Industrial Physics &amp; Manufacturing Assurance Workbench</h1>
 
       <!-- Engine Selector & Action Bar -->
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
@@ -761,10 +948,18 @@
     </section>
   </main>
 
-  <footer class="border-t border-slate-800/80 bg-slate-950/90 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <div class="font-medium text-slate-300">&copy; 2026 <strong class="text-sky-300">Nikhil Bhoite</strong> · Stamping Expert V5.7 · Original Industrial Physics &amp; AI Governance Architecture</div>
-      <div class="mono text-[11px] text-slate-400">github.com/nikhilbhoite9596/stamping-expert · Synthetic Demo Data · Advisory Only</div>
+  <footer class="mt-8 border-t" style="border-color: var(--line-subtle); background: var(--bg-canvas);">
+    <div class="max-w-[1360px] mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-[11px]" style="color: var(--ink-muted);">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-medium text-slate-300">Stamping Expert V5.7</span>
+        <span aria-hidden="true">·</span>
+        <span>Built by Nikhil Bhoite</span>
+        <span aria-hidden="true">·</span>
+        <span class="mono">4 Physics Engines · Stage 8 Epistemic Firewall · AIAG MSA Table C</span>
+      </div>
+      <div class="synthetic-badge-wrap flex flex-wrap items-center gap-2">
+        <span class="mono text-[10px]">SYNTHETIC DEMO · ADVISORY ONLY · PLC AIRGAP</span>
+      </div>
     </div>
   </footer>
 
