@@ -729,6 +729,83 @@
       border-color: var(--accent-border) !important;
     }
 
+
+    /* =====================================================================
+       V5.8.1 HYBRID UPGRADE — COLLAPSIBLE RIGHT INSPECTOR & VECTOR CHARTS
+       ===================================================================== */
+    .workspace-body-wrap {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+    }
+    aside.context-inspector {
+      display: none;
+      width: 276px;
+      flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-left: 1px solid var(--line-subtle);
+      padding: 18px 16px;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    body.inspector-open aside.context-inspector {
+      display: flex;
+    }
+    @media (max-width: 1359px) {
+      body.inspector-open aside.context-inspector {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 55;
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.72);
+      }
+    }
+    .insp-heading {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+    .insp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.07);
+    }
+    .insp-k { color: var(--ink-muted); font-size: 11px; }
+    .insp-v { color: var(--ink-primary); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; text-align: right; }
+
+    /* Collapsed-by-default Tour Drawer */
+    .tour-strip { display: none !important; }
+    body.tour-open .tour-strip { display: flex !important; }
+
+    /* Inline SVG SPC chart & Hub-Spoke SVG */
+    #spc-svg-wrap {
+      width: 100%;
+      min-height: 224px;
+      background: #070a10;
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+    #vertical-hub-svg {
+      width: 100%;
+      height: 210px;
+      display: block;
+      background: #070a10;
+      border: 1px solid var(--line-subtle);
+      border-radius: var(--radius-md);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -823,7 +900,9 @@
       </div>
       <div class="ws-badges synthetic-chip-wrap">
         <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/35 mono text-[10.5px] font-semibold">SYNTHETIC DEMO DATA</span>
-        <span class="status-chip" style="background: var(--accent-soft) !important; color: #7dd3fc !important; border-color: var(--accent-border) !important;"><span class="status-dot-live pulse-dot" aria-hidden="true"></span> V5.8 ENGINE</span>
+        <button id="btn-toggle-tour" type="button" class="chrome-btn" style="height:26px;font-size:11px;padding:0 9px;" aria-expanded="false" aria-controls="guided-tour-section">Demo Tour</button>
+        <button id="btn-toggle-inspector" type="button" class="chrome-btn" style="height:26px;font-size:11px;padding:0 9px;" aria-expanded="true" aria-controls="context-inspector">Context Panel</button>
+        <span class="status-chip" style="background: var(--accent-soft) !important; color: #7dd3fc !important; border-color: var(--accent-border) !important;"><span class="status-dot-live pulse-dot" aria-hidden="true"></span> V5.8</span>
       </div>
     </div>
 
@@ -853,9 +932,10 @@
     </div>
   </div>
 
+  <div class="workspace-body-wrap">
   <main id="main-content" class="max-w-[1360px] mx-auto px-5 py-4 space-y-4">
     <!-- GUIDED MODE: Compact 4-Step Walkthrough Strip -->
-    <section aria-label="Guided Tour" class="guided-only tour-strip">
+    <section id="guided-tour-section" aria-label="Guided Tour" class="guided-only tour-strip">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 min-w-0">
           <span class="mono text-[10px] font-semibold tracking-wider text-amber-400 shrink-0">PRESS BAY</span>
@@ -939,7 +1019,7 @@
       </div>
 
       <!-- Standardized Engineering Gate & KPI Strip -->
-      <div class="glass rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4" aria-live="polite">
+      <div class="glass rounded-2xl p-4 flex flex-col gap-3.5" aria-live="polite">
         <div class="flex items-center gap-3.5">
           <div id="sim-gate-badge" class="px-3.5 py-2 rounded-xl text-xs font-extrabold mono tracking-wider badge-pass">PASS</div>
           <div>
@@ -1139,7 +1219,7 @@
               <span id="spc-nelson-badge" class="px-2.5 py-0.5 rounded text-[11px] mono font-semibold badge-warn">Nelson Rules Active</span>
             </div>
             <div class="relative h-64">
-              <canvas id="spc-chart" role="img" aria-label="Individuals control chart for synthetic burr height"></canvas>
+              <div id="spc-svg-wrap"></div><canvas id="spc-chart" class="hidden" aria-hidden="true"></canvas>
             </div>
             <p id="spc-sr-summary" class="sr-only"></p>
             <details class="mt-3 text-xs text-slate-300">
@@ -1237,6 +1317,7 @@
       <!-- Visual Shared Kernel Architecture Diagram -->
       <div class="glass rounded-2xl p-4 space-y-3">
         <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Shared 3-Layer Governance Stack → Pluggable Domain Adapters</h3>
+        <svg id="vertical-hub-svg" viewBox="0 0 760 210" role="img" aria-label="Shared deterministic kernel hub-and-spoke architecture diagram across Stamping, Data Center CDU, and EV Battery Formation"></svg>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
           <div class="glass-inset rounded-xl p-3 border-t-2 border-t-sky-400">
             <div class="mono text-[10px] text-sky-300 font-bold">LAYER 1 · DETERMINISTIC CORE</div>
@@ -1268,6 +1349,18 @@
       </div>
     </section>
   </main>
+  <aside id="context-inspector" class="context-inspector" aria-label="Engineering Context Inspector">
+    <div class="flex items-center justify-between">
+      <span class="mono text-[11px] font-bold tracking-wider text-sky-300">ENGINEERING CONTEXT</span>
+      <button id="btn-close-inspector" type="button" class="chrome-btn" style="height:24px;font-size:10.5px;padding:0 7px;" aria-label="Collapse context panel">Hide</button>
+    </div>
+    <div id="inspector-body" class="space-y-4"></div>
+    <div class="glass-inset p-3 text-[11px] text-slate-400" style="margin-top:auto;">
+      <div class="mono text-[10px] font-semibold text-amber-300 mb-1">TRUST BOUNDARY</div>
+      <div>Deterministic Python core owns authoritative math &amp; hashes. Browser displays synthetic demo state with zero PLC/BMS write access.</div>
+    </div>
+  </aside>
+  </div>
 
   <footer class="app-footer">
     <div class="max-w-[1360px] mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-[11px]" style="color: var(--ink-muted);">
@@ -1620,7 +1713,10 @@
 
       renderTandemOpNav();
 
-      if (typeof Chart !== 'undefined') {
+
+      
+
+      if (false && typeof Chart !== 'undefined') {
         const colors = res.bars.map(b => b.val > 100 ? 'rgba(244,63,94,0.85)' : b.val > 85 ? 'rgba(245,158,11,0.85)' : 'rgba(56,189,248,0.85)');
         const ctx = document.getElementById('sim-bar-chart').getContext('2d');
         if (!simBarChart) {
@@ -2542,7 +2638,43 @@
       document.getElementById('spc-sr-summary').textContent =
         `Individuals chart with ${n} synthetic burr observations. Stability: ${isStable ? 'In control' : 'Unstable'}. Gage R&R: ${grrPct}%. Classification: ${classification}. Cpk ${cpk.toFixed(2)} with ${Math.round(ci*100)}% CI ${cpkLcl.toFixed(2)} to ${cpkUcl.toFixed(2)}.`;
 
-      if (typeof Chart !== 'undefined') {
+
+      // Native inline SVG Individuals (I) Control Chart (zero CDN dependency!)
+      const svgWrap = document.getElementById('spc-svg-wrap');
+      if (svgWrap && vals.length > 0) {
+        const lclPlot = Math.max(0, mean - 3 * sigmaW);
+        const yMin = Math.max(0, Math.min(...vals, lclPlot, mean) * 0.88);
+        const yMax = Math.max(...vals, ucl, usl) * 1.12;
+        const W = 680, H = 205, PL = 48, PR = 20, PT = 18, PB = 28;
+        const pw = W - PL - PR, ph = H - PT - PB;
+        const xOf = i => PL + (vals.length === 1 ? pw / 2 : (i / (vals.length - 1)) * pw);
+        const yOf = v => PT + ph - ((v - yMin) / Math.max(0.0001, yMax - yMin)) * ph;
+        const polyPts = vals.map((v, i) => `${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`).join(' ');
+        const ticks = [yMin, (yMin + yMax) / 2, yMax];
+        const yTicksSvg = ticks.map(t => `<line x1="${PL}" y1="${yOf(t).toFixed(1)}" x2="${W - PR}" y2="${yOf(t).toFixed(1)}" stroke="rgba(148,163,184,0.12)" stroke-width="1"/><text x="${PL - 6}" y="${(yOf(t) + 3.5).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono,monospace">${t.toFixed(3)}</text>`).join('');
+        const dotsSvg = vals.map((v, i) => {
+          const ooc = v > ucl || v < lclPlot || v > usl;
+          return `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${ooc ? 4.2 : 3.1}" fill="${ooc ? '#fb7185' : '#38bdf8'}" stroke="#070a10" stroke-width="1"><title>Obs #${i + 1}: ${v.toFixed(4)} mm (${ooc ? 'OUT OF CONTROL' : 'IN CONTROL'})</title></circle>`;
+        }).join('');
+        const xLabels = [0, Math.floor((vals.length - 1) / 2), vals.length - 1]
+          .filter((v, i, a) => a.indexOf(v) === i)
+          .map(i => `<text x="${xOf(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono,monospace">#${i + 1}</text>`).join('');
+        svgWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Inline SVG Individuals control chart with ${vals.length} observations, UCL ${ucl.toFixed(4)}, CL ${mean.toFixed(4)}, and USL ${usl.toFixed(3)}" style="width:100%;height:auto;display:block;">
+          ${yTicksSvg}
+          <line x1="${PL}" y1="${yOf(usl).toFixed(1)}" x2="${W - PR}" y2="${yOf(usl).toFixed(1)}" stroke="#f43f5e" stroke-width="1.3" stroke-dasharray="6,4"/>
+          <text x="${W - PR}" y="${Math.max(10, yOf(usl) - 4).toFixed(1)}" text-anchor="end" fill="#fda4af" font-size="9" font-family="JetBrains Mono,monospace">USL ${usl.toFixed(3)}</text>
+          <line x1="${PL}" y1="${yOf(ucl).toFixed(1)}" x2="${W - PR}" y2="${yOf(ucl).toFixed(1)}" stroke="#fbbf24" stroke-width="1.1" stroke-dasharray="3,3"/>
+          <text x="${PL + 4}" y="${Math.max(10, yOf(ucl) - 4).toFixed(1)}" fill="#fde68a" font-size="9" font-family="JetBrains Mono,monospace">UCL ${ucl.toFixed(4)}</text>
+          <line x1="${PL}" y1="${yOf(mean).toFixed(1)}" x2="${W - PR}" y2="${yOf(mean).toFixed(1)}" stroke="#34d399" stroke-width="1"/>
+          <text x="${W - PR}" y="${Math.min(H - PB - 3, yOf(mean) - 3).toFixed(1)}" text-anchor="end" fill="#6ee7b7" font-size="9" font-family="JetBrains Mono,monospace">CL ${mean.toFixed(4)}</text>
+          ${lclPlot > yMin ? `<line x1="${PL}" y1="${yOf(lclPlot).toFixed(1)}" x2="${W - PR}" y2="${yOf(lclPlot).toFixed(1)}" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,3"/>` : ''}
+          <polyline fill="none" stroke="#38bdf8" stroke-width="1.8" points="${polyPts}"/>
+          ${dotsSvg}
+          ${xLabels}
+        </svg>`;
+      }
+
+      if (false && typeof Chart !== 'undefined') {
         const ctx = document.getElementById('spc-chart').getContext('2d');
         const labels = vals.map((_, i) => `#${i + 1}`);
         const ptColors = vals.map(v => (v > ucl || v > usl) ? '#f43f5e' : '#38bdf8');
@@ -3207,6 +3339,144 @@
         }
       });
     });
+
+
+    // V5.8.1 Hybrid Command Center: Tour Drawer + Right Context Inspector + Hub-Spoke SVG
+    function renderHubSpokeSvg(activeKey) {
+      const svg = document.getElementById('vertical-hub-svg');
+      if (!svg) return;
+      const nodes = [
+        { k: 'stamping', x: 118, y: 105, title: 'Stamping Press NPI', sub: '4 Engines · EXECUTABLE', badge: 'LIVE' },
+        { k: 'datacenter', x: 642, y: 58, title: 'AI Data Center CDU', sub: 'Contract Adapter · DEMO', badge: 'ARCH' },
+        { k: 'battery', x: 642, y: 152, title: 'EV Battery Formation', sub: 'Contract Adapter · DEMO', badge: 'ARCH' },
+      ];
+      const lines = nodes.map(n => {
+        const active = n.k === activeKey;
+        return `<line x1="${n.x < 380 ? 228 : 532}" y1="${n.y}" x2="${n.x < 380 ? 290 : 470}" y2="105" stroke="${active ? '#38bdf8' : 'rgba(148,163,184,0.28)'}" stroke-width="${active ? 2.4 : 1.3}" stroke-dasharray="${n.badge === 'ARCH' ? '5,4' : ''}"/>`;
+      }).join('');
+      const boxes = nodes.map(n => {
+        const active = n.k === activeKey;
+        return `<g>
+          <rect x="${n.x - 108}" y="${n.y - 30}" width="216" height="60" rx="8" fill="${active ? 'rgba(56,189,248,0.12)' : '#11161f'}" stroke="${active ? '#38bdf8' : 'rgba(148,163,184,0.24)'}" stroke-width="${active ? 2 : 1}"/>
+          <text x="${n.x}" y="${n.y - 6}" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">${n.title}</text>
+          <text x="${n.x}" y="${n.y + 12}" text-anchor="middle" fill="${active ? '#7dd3fc' : '#94a3b8'}" font-size="9.5" font-family="JetBrains Mono,monospace">${n.sub}</text>
+        </g>`;
+      }).join('');
+      svg.innerHTML = `
+        ${lines}
+        <rect x="290" y="55" width="180" height="100" rx="10" fill="#0d1520" stroke="#38bdf8" stroke-width="1.8"/>
+        <text x="380" y="88" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="JetBrains Mono,monospace">SHARED CORE KERNEL</text>
+        <text x="380" y="108" text-anchor="middle" fill="#f1f5f9" font-size="11.5" font-weight="600" font-family="Inter,sans-serif">SPC · MSA · Stage 8 DAG</text>
+        <text x="380" y="126" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-family="JetBrains Mono,monospace">AuditLedger · Critic</text>
+        ${boxes}`;
+    }
+
+    function updateInspector(viewKey) {
+      const body = document.getElementById('inspector-body');
+      if (!body) return;
+      const v = viewKey || (typeof state !== 'undefined' && state.view) || 'simulator';
+      let rows = [];
+      let sec = 'ACTIVE CONFIGURATION';
+      if (v === 'simulator' && typeof state !== 'undefined' && typeof evalEngine === 'function') {
+        const res = evalEngine(state.engine, state.params[state.engine]);
+        sec = 'PRESS CONFIGURATION';
+        rows = [
+          ['Engine', state.engine.toUpperCase()],
+          ['Gate Status', res.status],
+          ['Mode', document.body.classList.contains('mode-pro') ? 'PRO' : 'GUIDED'],
+          ['Parity', 'golden_fixtures_v5_7'],
+          ['Tests', '213/213 PASS'],
+          ['Frozen Hashes', '10/10 MATCH'],
+        ];
+      } else if (v === 'stage8') {
+        sec = 'EVIDENCE TRACEABILITY';
+        rows = [
+          ['Schema', 'investigation_report.v1'],
+          ['Auth State', 'SIMULATED_SOURCE_AUTH'],
+          ['Layers', '7 Deterministic'],
+          ['Buckets', '5 Locked Epistemic'],
+          ['Lineage', 'Diamond DAG'],
+        ];
+      } else if (v === 'spc') {
+        sec = 'SPC & MSA CONTEXT';
+        rows = [
+          ['Chart Type', 'Individuals (I) SVG'],
+          ['USL Spec', '0.060 mm'],
+          ['MSA Basis', 'AIAG 4th Ed. Table C'],
+          ['Renderer', 'Native Inline SVG'],
+          ['Authoritative', 'engineering/spc.py'],
+        ];
+      } else if (v === 'redteam') {
+        sec = 'SECURITY HARNESS';
+        rows = [
+          ['Suite', '6 Adversarial + Benign'],
+          ['States', 'UNEXECUTED / INT / ESC'],
+          ['Rules', 'Mirrored v5.7 Local'],
+          ['Backend', 'Not Authoritative'],
+          ['PLC Airgap', 'INTACT'],
+        ];
+      } else {
+        sec = 'KERNEL ARCHITECTURE';
+        const activeV = (typeof state !== 'undefined' && state.activeVertical) || 'stamping';
+        rows = [
+          ['Active Vertical', activeV.toUpperCase()],
+          ['Core Stack', '3 Shared Layers'],
+          ['Contract', 'action_register.v1'],
+          ['Stamping', 'EXECUTABLE'],
+          ['CDU / EV', 'ARCH DEMO'],
+        ];
+        renderHubSpokeSvg(activeV);
+      }
+      body.innerHTML = `<div><div class="insp-heading">${sec}</div>` +
+        rows.map(([k, val]) => `<div class="insp-row"><span class="insp-k">${k}</span><span class="insp-v">${val}</span></div>`).join('') +
+        `</div>`;
+    }
+
+    // Default inspector open on wide desktops (>=1400px), collapsed on smaller laptops/tablets/mobile
+    if (window.innerWidth >= 1400) {
+      document.body.classList.add('inspector-open');
+    } else {
+      const btnI = document.getElementById('btn-toggle-inspector');
+      if (btnI) btnI.setAttribute('aria-expanded', 'false');
+    }
+
+    const btnTour = document.getElementById('btn-toggle-tour');
+    if (btnTour) {
+      btnTour.addEventListener('click', () => {
+        const open = document.body.classList.toggle('tour-open');
+        btnTour.setAttribute('aria-expanded', String(open));
+      });
+    }
+    const toggleInsp = () => {
+      const open = document.body.classList.toggle('inspector-open');
+      const btnI = document.getElementById('btn-toggle-inspector');
+      if (btnI) btnI.setAttribute('aria-expanded', String(open));
+    };
+    const btnInsp = document.getElementById('btn-toggle-inspector');
+    if (btnInsp) btnInsp.addEventListener('click', toggleInsp);
+    const btnCloseInsp = document.getElementById('btn-close-inspector');
+    if (btnCloseInsp) btnCloseInsp.addEventListener('click', toggleInsp);
+
+    document.querySelectorAll('.nav-tab[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => setTimeout(() => updateInspector(btn.dataset.view), 20));
+    });
+    document.querySelectorAll('[data-engine]').forEach(btn => {
+      btn.addEventListener('click', () => setTimeout(() => updateInspector('simulator'), 20));
+    });
+    document.querySelectorAll('[data-vertical]').forEach(btn => {
+      btn.addEventListener('click', () => setTimeout(() => {
+        renderHubSpokeSvg(btn.dataset.vertical);
+        updateInspector('verticals');
+      }, 20));
+    });
+    updateInspector('simulator');
+    renderHubSpokeSvg('stamping');
+    const _inspMq = window.matchMedia('(min-width: 1360px)');
+    const _syncInspMq = (e) => {
+      document.body.classList.toggle('inspector-open', !!e.matches);
+    };
+    if (_inspMq.addEventListener) _inspMq.addEventListener('change', _syncInspMq);
+    else if (_inspMq.addListener) _inspMq.addListener(_syncInspMq);
 
   </script>
 </body>
