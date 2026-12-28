@@ -3,7 +3,7 @@
 [![Live Interactive Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-0ea5e9?style=for-the-badge)](https://nikhilbhoite9596.github.io/stamping-expert/)
 [![Python 3.10+ Stdlib](https://img.shields.io/badge/Python-3.10%2B_Zero_Deps-22c55e?style=for-the-badge)](#quick-start)
 
-An **open-source, AI-native industrial engineering and NPI commissioning platform** built by **Nikhil Bhoite** (Staff Process Engineer, Stamping). Architected as a **3-layer governed platform** (Deterministic Physics, SPC, Metrology, Investigation Intelligence & Evidence Graph Core -> Multi-Provider Resilient AI Orchestration, Structured Claim Validator & Adversarial Critic -> Domain-Agnostic Portability Core), the repository runs on **Python 3 standard library only** (zero external runtime dependencies) and passes **205 automated unit, integration, metrology, assurance, investigation, and adversarial tests**.
+An **open-source, AI-native industrial engineering and NPI commissioning platform** built by **Nikhil Bhoite** (Staff Process Engineer, Stamping). Architected as a **3-layer governed platform** (Deterministic Physics, SPC, Metrology, Investigation Intelligence & Evidence Graph Core -> Multi-Provider Resilient AI Orchestration, Structured Claim Validator & Adversarial Critic -> Domain-Agnostic Portability Core), the repository runs on **Python 3 standard library only** (zero external runtime dependencies) and passes **221 automated unit, integration, metrology, CAD interference, assurance, investigation, and adversarial tests**.
 
 ## Architecture Overview (3-Layer Governed Stack)
 
@@ -32,12 +32,15 @@ An **open-source, AI-native industrial engineering and NPI commissioning platfor
    - **`IndustrialDomainAdapter` + `DomainRegistry`:** Single governed pipeline (`run_governed_commissioning`) shared across distinct physical-world verticals without duplicating SPC, commissioning, or governance code.
    - **3 Verified Industrial Verticals:** `stamping_press_npi` (`domains/stamping_adapter.py`), `datacenter_cdu_commissioning` (`domains/datacenter_cooling_adapter.py`), and `ev_battery_cell_formation` (`domains/battery_cell_adapter.py`) producing identical `action_register.v1` + `orchestrated_review.v1` contracts and identical adversarial protection.
 
+   - **Parametric 3D Blanking Die CAD & Viewer (`cad/generate_blanking_die.py`, `assets/blanking_die_v6_2.glb`):** Pure Python stdlib glTF 2.0 binary generator (12 named PBR parts) with deterministic die-clearance/ram-guide interference verification (`check_die_interference()`), paired with a zero-CDN interactive 3D/X-Ray canvas viewer inside the Press Simulator.
+   - **Deterministic Red-Team & Non-LLM Escalation Evals (`evals/redteam_eval_suite.py`, `evals/inspect_ai_adapter.py`):** Zero-dependency adversarial verifier mirroring `RT-01`..`RT-06`, benign control, and malformed JSON cases, enforcing the invariant that `CRITICAL_BLOCK` routes directly to the human/audit ledger without LLM summarization (plus an optional MIT-licensed `inspect_ai` adapter).
+
 ## Engineering Principles & Safety Boundaries
 - **Deterministic Authority:** LLMs never calculate or invent physical or statistical values; every prose number and structured `EngineeringClaim` in agent output is audited against `action_register.v1`.
 - **Fail-Closed & Advisory-Only:** Every output enforces `advisory_only=True` with a strict PLC/BMS write airgap. Invalid inputs, weakening policy overrides, Critic rejections, tampered digests, or provider failures fail closed to `CRITICAL_BLOCK` (`confidence=0.0`).
 - **No Unfounded Safety Claims:** This platform provides advisory engineering analysis only and makes no claim of IEC 61508, ISO 13849, or ISO 10218 safety certification.
 
-## Test Coverage Summary (205 Automated Tests, Zero External Dependencies)
+## Test Coverage Summary (221 Automated Tests, Zero External Dependencies)
 
 | Suite | Module(s) Covered | Tests |
 | :--- | :--- | ---: |
@@ -55,10 +58,12 @@ An **open-source, AI-native industrial engineering and NPI commissioning platfor
 | `test_stage7_engineering_assurance.py` | Authoritative $d_2$ table, `%Tol` vs `%SV` separation, exact $C_p$ CI, `%`/ratio conversion & model registry, strict autocorrelation & Gage R&R SPC coupling, universal SHA-256 verification, mandatory SoD, transitive Evidence Graph lineage, HMAC ledger anchors, thread-safe permanent-error resilience | 14 |
 | `test_stage8_investigation_intelligence.py` | V4.2 AIAG Table C $d_2^*$ closure, neutral CI properties, SPC policy-flag visibility, Stage 8 7-layer investigation intelligence, 5-bucket epistemic firewall, confounded MSA prioritization, tampered digest detection | 7 |
 | `test_stages4_5_6_principal_hardening.py` | Hash-chained `AuditLedger`, `ResilientLLMProvider` circuit breaker, AIAG MSA Gage R&R, 95% Capability CIs, EV Battery 3rd industrial vertical | 14 |
+| `test_cad_interference.py` | Parametric 3D Blanking Die collision check, over-clearance detection & glTF 2.0 binary header | 4 |
+| `test_redteam_eval.py` | Deterministic `RT-01`..`RT-06` interception, malformed JSON & non-LLM escalation routing invariant | 4 |
 
 ## Quick Start
 ```bash
-# 1. Run all 205 unit, integration, metrology, investigation, adversarial, and portability tests
+# 1. Run all 221 unit, integration, metrology, CAD interference, investigation, adversarial, and portability tests
 python3 -m unittest discover -s tests -v
 
 # 2. Run End-to-End Commissioning, Multi-Agent, Portability, Evidence Graph, Audit & Investigation Examples
@@ -71,6 +76,12 @@ python3 examples/stage8_investigation_e2e.py
 
 # 3. Run all 5 stamping & post-processing line scenarios across all 23 plant roles
 python3 dmaic_agentic_triage.py --scenario all
+
+# 4. Run Parametric 3D CAD interference check & deterministic Red-Team eval suite
+python3 -m unittest tests/test_cad_interference.py tests/test_redteam_eval.py -v
+python3 evals/redteam_eval_suite.py
 ```
 
 *All data, telemetry, coil specs, thermal profiles, and scenarios in this repository are 100% synthetic and non-proprietary.*
+
+*Third-party notices, procedural asset provenance, and optional adapter attributions are documented in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).*

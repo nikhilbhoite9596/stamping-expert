@@ -1,4 +1,4 @@
-name: Stamping Expert V5.7 — Engineering, Parity, Accessibility & Release Assurance
+name: Stamping Expert — Engineering, Parity, Accessibility & Release Assurance
 
 on:
   push:
@@ -17,8 +17,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run Complete Python + V5.7 Quality Closure & Parity Test Suite
+      - name: Run Complete Python Quality Closure, CAD, Eval & Parity Test Suite
         run: python3 -m unittest discover -s tests -v
+      - name: Run Deterministic Red-Team & Non-LLM Escalation Eval Suite
+        run: python3 evals/redteam_eval_suite.py
+      - name: Verify Parametric 3D Blanking Die CAD & GLB Integrity
+        run: python3 -m unittest tests/test_cad_interference.py -v
       - name: Verify 10/10 Frozen Contracts & Generate Release Assurance Metadata
         run: python3 scripts/verify_release_assurance.py
       - name: Upload Release Assurance Metadata Artifact
