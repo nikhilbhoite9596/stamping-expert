@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stamping Expert V6.2 — Industrial Intelligence &amp; Engineering Command Center</title>
+  <title>Stamping Expert — Industrial Intelligence &amp; Engineering Command Center</title>
   <!-- V6.2: Chart.js CDN removed; charts use native inline SVG -->
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
@@ -1101,7 +1101,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
         </span>
         <div>
-          <div class="brand-lockup">STAMPING EXPERT <span class="brand-ver">V6.2</span></div>
+          <div class="brand-lockup">STAMPING EXPERT</div>
           <div class="brand-sub">Industrial Intelligence Platform</div>
         </div>
       </div>
@@ -1168,7 +1168,6 @@
         <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/35 mono text-[10.5px] font-semibold">SYNTHETIC DEMO DATA</span>
         <button id="btn-toggle-tour" type="button" class="chrome-btn" style="height:26px;font-size:11px;padding:0 9px;" aria-expanded="false" aria-controls="guided-tour-section">Demo Tour</button>
         <button id="btn-toggle-inspector" type="button" class="chrome-btn" style="height:26px;font-size:11px;padding:0 9px;" aria-expanded="true" aria-controls="context-inspector">Context Panel</button>
-        <span class="status-chip" style="background: var(--accent-soft) !important; color: #7dd3fc !important; border-color: var(--accent-border) !important;"><span class="status-dot-live pulse-dot" aria-hidden="true"></span> V6.2</span>
       </div>
     </div>
 
@@ -1859,7 +1858,7 @@
   <footer class="app-footer">
     <div class="max-w-[1360px] mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-3 text-[11px]" style="color: var(--ink-muted);">
       <div class="flex flex-wrap items-center gap-3">
-        <span class="font-medium text-slate-300">Stamping Expert V6.2</span>
+        <span class="font-medium text-slate-300">Stamping Expert</span>
         <span aria-hidden="true">·</span>
         <span>Built by Nikhil Bhoite</span>
         <span aria-hidden="true">·</span>
@@ -3619,7 +3618,7 @@
 
     document.getElementById('btn-copy-brief').addEventListener('click', () => {
       const res = evalEngine(state.engine, state.params[state.engine]);
-      const text = `STAMPING EXPERT V6.2 ADVISORY BRIEF (© Nikhil Bhoite · github.com/nikhilbhoite9596/stamping-expert)\nEngine: ${res.title}\nGate Status: ${res.status}\nKPIs: ${res.kpis.map(k => `${k.label}=${k.val}`).join(' | ')}\nFindings: ${res.findings.length ? res.findings.map(f => `[${f.sev}] ${f.text}`).join('; ') : 'None (within envelope)'}\nBoundary: Synthetic Demo Data | Advisory-Only | PLC/BMS Airgap Active`;
+      const text = `STAMPING EXPERT ADVISORY BRIEF (© Nikhil Bhoite · github.com/nikhilbhoite9596/stamping-expert)\nEngine: ${res.title}\nGate Status: ${res.status}\nKPIs: ${res.kpis.map(k => `${k.label}=${k.val}`).join(' | ')}\nFindings: ${res.findings.length ? res.findings.map(f => `[${f.sev}] ${f.text}`).join('; ') : 'None (within envelope)'}\nBoundary: Synthetic Demo Data | Advisory-Only | PLC/BMS Airgap Active`;
       copyText(text);
     });
 
