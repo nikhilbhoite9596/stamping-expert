@@ -859,7 +859,7 @@
     @media (max-width: 767px) {
       .cc-hero { flex-direction: column; align-items: flex-start; }
     }
-    #force-curve-svg-wrap, #tonnage-env-svg-wrap, #stage8-evidence-svg-wrap {
+    #stage8-evidence-svg-wrap {
       width: 100%;
       background: #06090e;
       border: 1px solid var(--line-subtle);
@@ -1106,7 +1106,7 @@
         </div>
       </div>
       <div class="mobile-controls">
-        <button id="btn-open-help-mobile" type="button" class="chrome-btn !h-7 !px-2 !text-[11px]" onclick="document.getElementById('btn-open-help').click()">Guide</button>
+        <button id="btn-open-help-mobile" type="button" class="chrome-btn !h-7 !px-2 !text-[11px]" >Guide</button>
       </div>
     </div>
 
@@ -1456,7 +1456,7 @@
     
       <!-- V6.1.2 Command Center Overview Strip: 02 / SPC, 03 / Stage 8, 04 / Three-Vertical Core -->
       <div class="cc-trio-grid">
-        <div class="cc-trio-card" role="button" tabindex="0" onclick="document.getElementById('tab-spc')?.click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('tab-spc')?.click();}">
+        <div class="cc-trio-card" role="button" tabindex="0" data-nav-tab="tab-spc">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-white">02 / SPC Intelligence</span>
             <span class="mono text-[10px] text-emerald-300">● Live SVG</span>
@@ -1475,7 +1475,7 @@
           </div>
         </div>
 
-        <div class="cc-trio-card" role="button" tabindex="0" onclick="document.getElementById('tab-stage8')?.click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('tab-stage8')?.click();}">
+        <div class="cc-trio-card" role="button" tabindex="0" data-nav-tab="tab-stage8">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-white">03 / Stage 8 Assurance</span>
             <span class="mono text-[10px] text-amber-200 border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 rounded">Simulated Auth</span>
@@ -1489,7 +1489,7 @@
           <div class="text-center mono text-[10px] font-semibold text-rose-200 bg-rose-500/10 border border-rose-500/30 rounded-lg py-1.5">▲ Default Demo: CRITICAL_BLOCK (Drift)</div>
         </div>
 
-        <div class="cc-trio-card" role="button" tabindex="0" onclick="document.getElementById('tab-verticals')?.click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('tab-verticals')?.click();}">
+        <div class="cc-trio-card" role="button" tabindex="0" data-nav-tab="tab-verticals">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-white">04 / Three-Vertical Core</span>
             <span class="mono text-[10px] text-sky-300">Open →</span>
@@ -1884,8 +1884,6 @@
       vertical: 'stamping'
     };
 
-    let simBarChart = null;
-    let spcChart = null;
     let lastFocusedEl = null;
 
     function showToast(msg) {
@@ -2264,94 +2262,6 @@
         barWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Operating envelope and limit utilization bar chart showing ${rows.length} engineering metrics" style="width:100%;height:auto;display:block;">${zones}${tickLines}${headers}${barsSvg}</svg>`;
       }
 
-      // V6.1.1 Synchronized Force vs Crank Angle & Tonnage Envelope Band SVGs
-      const peakPct = Math.max(20, Math.min(118, Number((res.bars && res.bars[0] ? (res.bars[0].val ?? res.bars[0].pct ?? 34) : 34))));
-      const capKn = Number(state?.blanking?.pressCapKn || 8000);
-      const peakKn = capKn * (peakPct / 100);
-      const fcWrap = document.getElementById('force-curve-svg-wrap');
-      if (fcWrap) {
-        const W = 360, H = 148, PL = 42, PR = 14, PT = 14, PB = 24;
-        const pw = W - PL - PR, ph = H - PT - PB;
-        const yMax = Math.max(capKn * 1.1, peakKn * 1.15);
-        const pts = [];
-        for (let a = 0; a <= 360; a += 10) {
-          // Smooth bell curve peaking at 180 deg BDC
-          const rad = (a / 360) * Math.PI * 2;
-          const force = Math.max(capKn * 0.04, peakKn * Math.pow(Math.sin(rad / 2), 2.4));
-          const x = PL + (a / 360) * pw;
-          const y = PT + ph - (force / yMax) * ph;
-          pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
-        }
-        const yPeak = PT + ph - (peakKn / yMax) * ph;
-        fcWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Force versus crank angle curve peaking at ${peakKn.toFixed(0)} kilonewtons near 180 degrees" style="width:100%;height:auto;display:block;">
-          <line x1="${PL}" y1="${PT+ph}" x2="${W-PR}" y2="${PT+ph}" stroke="rgba(148,163,184,0.22)"/>
-          <line x1="${PL}" y1="${(PT+ph/2).toFixed(1)}" x2="${W-PR}" y2="${(PT+ph/2).toFixed(1)}" stroke="rgba(148,163,184,0.10)" stroke-dasharray="3,3"/>
-          <line x1="${(PL+pw/2).toFixed(1)}" y1="${PT}" x2="${(PL+pw/2).toFixed(1)}" y2="${PT+ph}" stroke="rgba(56,189,248,0.45)" stroke-dasharray="3,3"/>
-          <polyline fill="none" stroke="#38bdf8" stroke-width="2.2" points="${pts.join(' ')}"/>
-          <circle cx="${(PL+pw/2).toFixed(1)}" cy="${yPeak.toFixed(1)}" r="4" fill="#38bdf8" stroke="#06090e" stroke-width="1.2"><title>Peak ${peakKn.toFixed(0)} kN @ 180° BDC</title></circle>
-          <text x="${(PL+pw/2).toFixed(1)}" y="${Math.max(10, yPeak-7).toFixed(1)}" text-anchor="middle" fill="#7dd3fc" font-size="9" font-family="JetBrains Mono,monospace">${peakKn.toFixed(0)} kN</text>
-          <text x="${PL-5}" y="${PT+6}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">${(yMax/1000).toFixed(1)}M</text>
-          <text x="${PL-5}" y="${PT+ph+3}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">0</text>
-          <text x="${PL}" y="${H-7}" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">0°</text>
-          <text x="${(PL+pw/2).toFixed(1)}" y="${H-7}" text-anchor="middle" fill="#7dd3fc" font-size="8.5" font-family="JetBrains Mono,monospace">180°</text>
-          <text x="${W-PR}" y="${H-7}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">360°</text>
-        </svg>`;
-      }
-      const teWrap = document.getElementById('tonnage-env-svg-wrap');
-      if (teWrap) {
-        const W = 360, H = 148, PL = 38, PR = 14, PT = 14, PB = 24;
-        const pw = W - PL - PR, ph = H - PT - PB;
-        const maxBand = 120;
-        const yOf = pct => PT + ph - (Math.min(pct, maxBand) / maxBand) * ph;
-        const pts = [];
-        for (let a = 0; a <= 360; a += 10) {
-          const rad = (a / 360) * Math.PI * 2;
-          const pct = Math.max(4, peakPct * Math.pow(Math.sin(rad / 2), 2.2));
-          pts.push(`${(PL + (a / 360) * pw).toFixed(1)},${yOf(pct).toFixed(1)}`);
-        }
-        teWrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tonnage operating envelope with safe, warning, and critical bands across 0 to 360 degrees" style="width:100%;height:auto;display:block;">
-          <rect x="${PL}" y="${yOf(120).toFixed(1)}" width="${pw}" height="${(yOf(100)-yOf(120)).toFixed(1)}" fill="rgba(244,63,94,0.16)"/>
-          <rect x="${PL}" y="${yOf(100).toFixed(1)}" width="${pw}" height="${(yOf(85)-yOf(100)).toFixed(1)}" fill="rgba(245,158,11,0.16)"/>
-          <rect x="${PL}" y="${yOf(85).toFixed(1)}" width="${pw}" height="${(yOf(0)-yOf(85)).toFixed(1)}" fill="rgba(16,185,129,0.11)"/>
-          <line x1="${PL}" y1="${yOf(100).toFixed(1)}" x2="${W-PR}" y2="${yOf(100).toFixed(1)}" stroke="#f43f5e" stroke-width="1" stroke-dasharray="4,3"/>
-          <line x1="${PL}" y1="${yOf(85).toFixed(1)}" x2="${W-PR}" y2="${yOf(85).toFixed(1)}" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,3"/>
-          <polyline fill="none" stroke="${peakPct > 100 ? '#fb7185' : peakPct > 85 ? '#fbbf24' : '#34d399'}" stroke-width="2.2" points="${pts.join(' ')}"/>
-          <text x="${PL-4}" y="${(yOf(100)+3).toFixed(1)}" text-anchor="end" fill="#fda4af" font-size="8" font-family="JetBrains Mono,monospace">100%</text>
-          <text x="${PL-4}" y="${(yOf(85)+3).toFixed(1)}" text-anchor="end" fill="#fde68a" font-size="8" font-family="JetBrains Mono,monospace">85%</text>
-          <text x="${PL-4}" y="${(yOf(0)+3).toFixed(1)}" text-anchor="end" fill="#94a3b8" font-size="8" font-family="JetBrains Mono,monospace">0%</text>
-          <text x="${PL}" y="${H-7}" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">0°</text>
-          <text x="${(PL+pw/2).toFixed(1)}" y="${H-7}" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-family="JetBrains Mono,monospace">180° (${peakPct.toFixed(1)}%)</text>
-          <text x="${W-PR}" y="${H-7}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono,monospace">360°</text>
-        </svg>`;
-      }
-
-      if (false && typeof Chart !== 'undefined') {
-        const colors = res.bars.map(b => b.val > 100 ? 'rgba(244,63,94,0.85)' : b.val > 85 ? 'rgba(245,158,11,0.85)' : 'rgba(56,189,248,0.85)');
-        const ctx = document.getElementById('sim-bar-chart').getContext('2d');
-        if (!simBarChart) {
-          simBarChart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-              labels: res.bars.map(b => b.label),
-              datasets: [{ data: res.bars.map(b => Number(b.val.toFixed(1))), backgroundColor: colors, borderRadius: 6, barThickness: 26 }]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: { legend: { display: false } },
-              scales: {
-                y: { beginAtZero: true, max: 130, grid: { color: 'rgba(148,163,184,0.1)' }, ticks: { color: '#94a3b8', callback: v => v + '%' } },
-                x: { grid: { display: false }, ticks: { color: '#cbd5e1', font: { size: 11 } } }
-              }
-            }
-          });
-        } else {
-          simBarChart.data.labels = res.bars.map(b => b.label);
-          simBarChart.data.datasets[0].data = res.bars.map(b => Number(b.val.toFixed(1)));
-          simBarChart.data.datasets[0].backgroundColor = colors;
-          simBarChart.update('none');
-        }
-      }
 
       const legends = {
         blanking: '<span>Steel Strip (DP980/Mild)</span><span>Animated Upper Punch &amp; Die Gap</span><span class="text-rose-300">Live Burr Formation Indicator</span>',
@@ -3248,18 +3158,20 @@
       document.getElementById('spc-sr-summary').textContent =
         `Individuals chart with ${n} synthetic burr observations. Stability: ${isStable ? 'In control' : 'Unstable'}. Gage R&R: ${grrPct}%. Classification: ${classification}. Cpk ${cpk.toFixed(2)} with ${Math.round(ci*100)}% CI ${cpkLcl.toFixed(2)} to ${cpkUcl.toFixed(2)}.`;
       const ccSpcKpi = document.getElementById('cc-kpi-spc');
+      const spcHeroText = msaFail ? 'CONFOUNDED ▲' : !isStable ? 'UNSTABLE ▲' : msaWarn ? 'MARGINAL ▲' : 'IN CONTROL ✓';
+      const spcHeroCls = msaFail ? 'text-rose-300' : (!isStable || msaWarn) ? 'text-amber-300' : 'text-emerald-300';
       if (ccSpcKpi) {
-        ccSpcKpi.textContent = isStable ? 'IN CONTROL ✓' : 'UNSTABLE ▲';
-        ccSpcKpi.className = `mono text-sm font-extrabold leading-tight ${isStable ? 'text-emerald-300' : 'text-amber-300'}`;
+        ccSpcKpi.textContent = spcHeroText;
+        ccSpcKpi.className = `mono text-sm font-extrabold leading-tight ${spcHeroCls}`;
       }
       const ccTrioCpk = document.getElementById('cc-trio-cpk');
-      if (ccTrioCpk) ccTrioCpk.textContent = `Cpk ${cpk.toFixed(2)}`;
+      if (ccTrioCpk) ccTrioCpk.textContent = msaFail ? 'Cpk INVALID' : `Cpk ${cpk.toFixed(2)}`;
       const ccTrioGrr = document.getElementById('cc-trio-grr');
       if (ccTrioGrr) ccTrioGrr.textContent = `GRR ${grrPct}%`;
       const ccTrioStab = document.getElementById('cc-trio-stab');
       if (ccTrioStab) {
-        ccTrioStab.textContent = isStable ? 'STABLE' : 'UNSTABLE';
-        ccTrioStab.className = `font-semibold ${isStable ? 'text-emerald-300' : 'text-rose-300'}`;
+        ccTrioStab.textContent = msaFail ? 'INVALID MSA' : !isStable ? 'UNSTABLE' : msaWarn ? 'PROVISIONAL' : 'STABLE';
+        ccTrioStab.className = `font-semibold ${(msaFail || !isStable) ? 'text-rose-300' : msaWarn ? 'text-amber-300' : 'text-emerald-300'}`;
       }
 
 
@@ -3347,42 +3259,6 @@
           <text x="${PL}" y="${H - 8}" fill="#94a3b8" font-size="9" font-family="JetBrains Mono,monospace">${minV.toFixed(3)}</text>
           <text x="${W - PR}" y="${H - 8}" text-anchor="end" fill="#94a3b8" font-size="9" font-family="JetBrains Mono,monospace">${maxV.toFixed(3)} mm</text>
         </svg>`;
-      }
-if (false && typeof Chart !== 'undefined') {
-        const ctx = document.getElementById('spc-chart').getContext('2d');
-        const labels = vals.map((_, i) => `#${i + 1}`);
-        const ptColors = vals.map(v => (v > ucl || v > usl) ? '#f43f5e' : '#38bdf8');
-        if (!spcChart) {
-          spcChart = new Chart(ctx, {
-            type: 'line',
-            data: {
-              labels,
-              datasets: [
-                { label: 'Burr Height (mm)', data: vals, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.1)', pointBackgroundColor: ptColors, pointRadius: 4, tension: 0.15 },
-                { label: 'USL (0.060)', data: vals.map(() => usl), borderColor: '#f43f5e', borderDash: [6, 4], pointRadius: 0, borderWidth: 1.5 },
-                { label: 'UCL_I', data: vals.map(() => Number(ucl.toFixed(4))), borderColor: '#f59e0b', borderDash: [3, 3], pointRadius: 0, borderWidth: 1.2 },
-                { label: 'CL', data: vals.map(() => Number(mean.toFixed(4))), borderColor: '#34d399', pointRadius: 0, borderWidth: 1 }
-              ]
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
-              scales: {
-                y: { grid: { color: 'rgba(148,163,184,0.1)' }, ticks: { color: '#94a3b8' } },
-                x: { grid: { display: false }, ticks: { color: '#94a3b8', maxTicksLimit: 10 } }
-              }
-            }
-          });
-        } else {
-          spcChart.data.labels = labels;
-          spcChart.data.datasets[0].data = vals;
-          spcChart.data.datasets[0].pointBackgroundColor = ptColors;
-          spcChart.data.datasets[1].data = vals.map(() => usl);
-          spcChart.data.datasets[2].data = vals.map(() => Number(ucl.toFixed(4)));
-          spcChart.data.datasets[3].data = vals.map(() => Number(mean.toFixed(4)));
-          spcChart.update('none');
-        }
       }
     }
 
@@ -3918,6 +3794,12 @@ if (false && typeof Chart !== 'undefined') {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     document.getElementById('btn-open-help').addEventListener('click', openHelpModal);
+    document.getElementById('btn-open-help-mobile')?.addEventListener('click', openHelpModal);
+    document.querySelectorAll('[data-nav-tab]').forEach(card => {
+      const go = () => document.getElementById(card.dataset.navTab)?.click();
+      card.addEventListener('click', go);
+      card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
     closeHelpBtn.addEventListener('click', closeHelpModal);
     helpModal.addEventListener('click', e => { if (e.target === helpModal) closeHelpModal(); });
 
